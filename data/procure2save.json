@@ -5,7 +5,7 @@
     "description": "Independent perspectives on public procurement, procurement law, contract management, governance and institutional reform, by Kelechi Uzoma Obijiaku.",
     "url": "https://kelechiobijiaku.com/procure2save/",
     "newsletterUrl": "https://www.linkedin.com/newsletters/procure2save-7061017714391228416/",
-    "updated": "2026-11-26",
+    "updated": "2026-11-29",
     "author": {
       "name": "Kelechi Uzoma Obijiaku",
       "url": "https://kelechiobijiaku.com/",
@@ -212,6 +212,251 @@
         "retrievedOn": "2026-11-26",
         "textSha256": "24bc178dcdbe9a4ab9cdaa9a34ab2aa97761d682b3eb6e72b3ce28219442b0e7",
         "coverSha256": "13cd86149805cf1176dd7d1e52b19b04ca94d550577f6f574469c7a0a3a5689b"
+      }
+    },
+    {
+      "id": "ethical-lotting-and-contract-splitting",
+      "url": "/procure2save/ethical-lotting-and-contract-splitting/",
+      "title": "ETHICAL LOTTING AND THE DECEPTION OF CONTRACT SPLITTING",
+      "date": "2024-07-15",
+      "websitePublished": "2026-11-29",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/ethical-lotting-and-contract-splitting.html",
+      "coverImage": "/assets/procure2save/ethical-lotting-and-contract-splitting.png",
+      "coverAlt": "Original cover of ETHICAL LOTTING AND THE DECEPTION OF CONTRACT SPLITTING",
+      "coverWidth": 1278,
+      "coverHeight": 720,
+      "categories": [
+        "procurement-law",
+        "governance"
+      ],
+      "featured": false,
+      "linkedinUrl": "https://www.linkedin.com/pulse/ethical-lotting-deception-contract-splitting-kelechi-3it8f",
+      "source": {
+        "platform": "LinkedIn",
+        "textSha256": "dcfcba4aac7497c716621f0969e6b62691ad65fe587be4431811d014fa01f9f0",
+        "coverSha256": "5a27fb950616b481c38ed43a4fcb92faee87e7b010270b4eb4e9667636b2a1ab"
+      }
+    },
+    {
+      "id": "advance-payment-guarantees",
+      "url": "/procure2save/advance-payment-guarantees/",
+      "title": "ADVANCE PAYMENT GUARANTEES: WHEN MONEY MEETS TRUST IN PROCUREMENT",
+      "date": "2025-01-15",
+      "websitePublished": "2026-11-29",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/advance-payment-guarantees.html",
+      "coverImage": "/assets/procure2save/advance-payment-guarantees.jpg",
+      "coverAlt": "Original cover of ADVANCE PAYMENT GUARANTEES: WHEN MONEY MEETS TRUST IN PROCUREMENT",
+      "coverWidth": 1280,
+      "coverHeight": 720,
+      "categories": [
+        "contract-management",
+        "procurement-law"
+      ],
+      "featured": false,
+      "linkedinUrl": "https://www.linkedin.com/pulse/advance-payment-guarantees-when-money-meets-trust-kelechi-i0vve",
+      "source": {
+        "platform": "LinkedIn",
+        "textSha256": "002c6992c4aa7b4e3799b4b043b5a493007c2993cf55dcbbf32851e9fde4d5e4",
+        "coverSha256": "70e1b1974aa8fade736c5e0cc4d7868a6147155a72e8dc211deff2e1f136905f"
+      }
+    },
+    {
+      "id": "domestic-preference-in-public-procurement",
+      "url": "/procure2save/domestic-preference-in-public-procurement/",
+      "title": "WINNING AT HOME WHILE COMPETING ABROAD: DOMESTIC PREFERENCE IN PUBLIC PROCUREMENT",
+      "date": "2025-02-26",
+      "websitePublished": "2026-11-29",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/domestic-preference-in-public-procurement.html",
+      "coverImage": "/assets/procure2save/domestic-preference-in-public-procurement.png",
+      "coverAlt": "Original cover of WINNING AT HOME WHILE COMPETING ABROAD: DOMESTIC PREFERENCE IN PUBLIC PROCUREMENT",
+      "coverWidth": 1280,
+      "coverHeight": 720,
+      "categories": [
+        "inclusive-procurement",
+        "public-procurement"
+      ],
+      "featured": false,
+      "linkedinUrl": "https://www.linkedin.com/pulse/winning-home-while-competing-abroad-domestic-public-kelechi-dhwff",
+      "source": {
+        "platform": "LinkedIn",
+        "textSha256": "b803c44d6ce1f7038cea1d794bce23ee007992fc77b0b84d0df30f8c61c792b3",
+        "coverSha256": "9ebc5bfdd128dd87c5ec9cfd0305f2b2a4c63a663ebd11fe2802224bc3a380c9"
+      }
+    },
+    {
+      "id": "adverse-selection-and-renegotiation",
+      "url": "/procure2save/adverse-selection-and-renegotiation/",
+      "title": "UNDERSTANDING ADVERSE SELECTION AND RENEGOTIATION IN PROCUREMENT: IMPLICATIONS AND STRATEGIES (PART 1)",
+      "date": "2024-03-28",
+      "websitePublished": "2026-11-29",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/adverse-selection-and-renegotiation.html",
+      "coverImage": "/assets/procure2save/adverse-selection-and-renegotiation.png",
+      "coverAlt": "Original cover of UNDERSTANDING ADVERSE SELECTION AND RENEGOTIATION IN PROCUREMENT: IMPLICATIONS AND STRATEGIES (PART 1)",
+      "coverWidth": 720,
+      "coverHeight": 720,
+      "categories": [
+        "contract-management"
+      ],
+      "featured": false,
+      "linkedinUrl": "https://www.linkedin.com/pulse/understanding-adverse-selection-renegotiation-part-1-kelechi-aanxf",
+      "source": {
+        "platform": "LinkedIn",
+        "textSha256": "adc02ef60a954d7699f180001df37ef512acb70a95204f0bba429f0831a0191c",
+        "coverSha256": "3098ff09e075df0a13ec680061c54cff08bc288c3d608521ba8a8d5a4c870d6b"
+      }
+    },
+    {
+      "id": "public-sector-procurement-planning",
+      "url": "/procure2save/public-sector-procurement-planning/",
+      "title": "Mastering the Art of Procurement Planning: A Comprehensive Guide to Developing an Effective Procurement Plan for the Public Sector (PART 1)",
+      "date": "2023-06-12",
+      "websitePublished": "2026-11-29",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/public-sector-procurement-planning.html",
+      "coverImage": "/assets/procure2save/public-sector-procurement-planning.jpg",
+      "coverAlt": "Original cover of Mastering the Art of Procurement Planning: A Comprehensive Guide to Developing an Effective Procurement Plan for the Public Sector (PART 1)",
+      "coverWidth": 1200,
+      "coverHeight": 663,
+      "categories": [
+        "public-procurement"
+      ],
+      "featured": false,
+      "linkedinUrl": "https://www.linkedin.com/pulse/mastering-art-procurement-planning-comprehensive-plan-kelechi",
+      "source": {
+        "platform": "LinkedIn",
+        "textSha256": "86b596fd63790e31a17aeb138f1dd7df93d8d77b5a53698a31d95b654341da7c",
+        "coverSha256": "3d121c996d4676fa4ddba01e3dd9ad26eba6aee0eea51fb40953b8188e3c8603"
+      }
+    },
+    {
+      "id": "direct-contracting-in-public-procurement",
+      "url": "/procure2save/direct-contracting-in-public-procurement/",
+      "title": "THE ETHICAL AND LEGAL IMPERATIVES OF DIRECT CONTRACTING IN PUBLIC PROCUREMENT",
+      "date": "2024-01-08",
+      "websitePublished": "2026-11-29",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/direct-contracting-in-public-procurement.html",
+      "coverImage": "/assets/procure2save/direct-contracting-in-public-procurement.png",
+      "coverAlt": "Original cover of THE ETHICAL AND LEGAL IMPERATIVES OF DIRECT CONTRACTING IN PUBLIC PROCUREMENT",
+      "coverWidth": 720,
+      "coverHeight": 720,
+      "categories": [
+        "procurement-law",
+        "governance"
+      ],
+      "featured": false,
+      "linkedinUrl": "https://www.linkedin.com/pulse/ethical-legal-imperatives-direct-contracting-public-kelechi-era6f",
+      "source": {
+        "platform": "LinkedIn",
+        "textSha256": "ac5c10c28be48b3910b93ba9442fb2238189ea91519b2fbd1d041551da2f85f2",
+        "coverSha256": "e865a35337861683563acd973b16e3b6cdb234e469b170e6f277cdb08ab60f37"
+      }
+    },
+    {
+      "id": "asset-disposal-in-lagos",
+      "url": "/procure2save/asset-disposal-in-lagos/",
+      "title": "TOWARDS A SUSTAINABLE LAGOS: INNOVATING ASSET DISPOSAL PRACTICES",
+      "date": "2024-06-24",
+      "websitePublished": "2026-11-29",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/asset-disposal-in-lagos.html",
+      "coverImage": "/assets/procure2save/asset-disposal-in-lagos.png",
+      "coverAlt": "Original cover of TOWARDS A SUSTAINABLE LAGOS: INNOVATING ASSET DISPOSAL PRACTICES",
+      "coverWidth": 383,
+      "coverHeight": 215,
+      "categories": [
+        "governance",
+        "institutional-reform"
+      ],
+      "featured": false,
+      "linkedinUrl": "https://www.linkedin.com/pulse/towards-sustainable-lagos-innovating-asset-disposal-kelechi-kmwlf",
+      "source": {
+        "platform": "LinkedIn",
+        "textSha256": "74674c54f50f8bd2202c8afc9105268ef1df174166c85b5d1bf27c1d8b657c85",
+        "coverSha256": "fa2ae5d2166fdf455084248f8e2ed12a9688caca33a66525816bee5f9a634dfc"
+      }
+    },
+    {
+      "id": "precision-and-clarity-in-public-procurement",
+      "url": "/procure2save/precision-and-clarity-in-public-procurement/",
+      "title": "PRECISION AND CLARITY IN PUBLIC PROCUREMENT",
+      "date": "2024-08-22",
+      "websitePublished": "2026-11-29",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/precision-and-clarity-in-public-procurement.html",
+      "coverImage": "/assets/procure2save/precision-and-clarity-in-public-procurement.png",
+      "coverAlt": "Original cover of PRECISION AND CLARITY IN PUBLIC PROCUREMENT",
+      "coverWidth": 1024,
+      "coverHeight": 576,
+      "categories": [
+        "public-procurement"
+      ],
+      "featured": false,
+      "linkedinUrl": "https://www.linkedin.com/pulse/precision-clarity-public-procurement-kelechi-ual6f",
+      "source": {
+        "platform": "LinkedIn",
+        "textSha256": "af5513b2383d4281d925693ba5cdfa927938bc4fdb69b453ddc155975249b547",
+        "coverSha256": "9fe4fe571bb0e50731f9c951cd7ae2dc8b23835613644477ae7360beb2d7f1c7"
+      }
+    },
+    {
+      "id": "strategic-public-procurement-in-nigeria",
+      "url": "/procure2save/strategic-public-procurement-in-nigeria/",
+      "title": "REVAMPING PUBLIC PROCUREMENT IN NIGERIA: FROM TRANSACTIONAL TO STRATEGIC",
+      "date": "2024-08-01",
+      "websitePublished": "2026-11-29",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/strategic-public-procurement-in-nigeria.html",
+      "coverImage": "/assets/procure2save/strategic-public-procurement-in-nigeria.jpg",
+      "coverAlt": "Original cover of REVAMPING PUBLIC PROCUREMENT IN NIGERIA: FROM TRANSACTIONAL TO STRATEGIC",
+      "coverWidth": 1280,
+      "coverHeight": 720,
+      "categories": [
+        "institutional-reform"
+      ],
+      "featured": false,
+      "linkedinUrl": "https://www.linkedin.com/pulse/revamping-public-procurement-nigeria-from-strategic-kelechi-vq5if",
+      "source": {
+        "platform": "LinkedIn",
+        "textSha256": "1cd638ce38968ba1298e48bbc8a6b47e9f8d1f42bef69a6342b5363d63e21c82",
+        "coverSha256": "0478cd0029038c6d180d4b5aed7d597ddc8bcbe1a3199582076b2fed4c9a3a9d"
+      }
+    },
+    {
+      "id": "power-politics-and-procurement",
+      "url": "/procure2save/power-politics-and-procurement/",
+      "title": "POWER, POLITICS, AND PROCUREMENT: WHEN INFLUENCE CHALLENGES INTEGRITY",
+      "date": "2024-10-28",
+      "websitePublished": "2026-11-29",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/power-politics-and-procurement.html",
+      "coverImage": "/assets/procure2save/power-politics-and-procurement.jpg",
+      "coverAlt": "Original cover of POWER, POLITICS, AND PROCUREMENT: WHEN INFLUENCE CHALLENGES INTEGRITY",
+      "coverWidth": 1280,
+      "coverHeight": 720,
+      "categories": [
+        "governance"
+      ],
+      "featured": false,
+      "linkedinUrl": "https://www.linkedin.com/pulse/power-politics-procurement-when-influence-challenges-kelechi-ryypf",
+      "source": {
+        "platform": "LinkedIn",
+        "textSha256": "4e993525feb8cbac3c66f0f64ee69de776a008a1d5fb278b1045bb92901a41a9",
+        "coverSha256": "6ae94426be76acd7ed331091c1a6586f845664c3db152d326b87fafb0c77966f"
       }
     }
   ]
