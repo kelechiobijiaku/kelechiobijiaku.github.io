@@ -263,7 +263,6 @@ def home_article_reel(articles, newsletter_url):
 <aside class="edition-subscribe"><h3>Insights delivered to your inbox.</h3>
 <p>Receive my latest Procure2save articles whenever a new edition is published.</p>
 <a class="p2-button p2-button-dark" href="{esc(newsletter_url)}">Subscribe on LinkedIn</a>
-<a class="p2-text-link" href="#homepage-email">Website email subscription</a>
 <a class="p2-text-link" href="/procure2save/">View the archive</a></aside></div>
 <div id="homepage-email" data-procure2save-signup></div><!-- PROCURE2SAVE:END -->'''
 
