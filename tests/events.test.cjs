@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const {lagosDate, phase, countdown} = require('../events.js');
-const event = JSON.parse(fs.readFileSync('data/events.json', 'utf8')).events[0];
+const event = {id:'test-conference', date:'2026-12-02', endDate:'2026-12-02', upcomingHtml:'<a>Register to attend</a>', pastHtml:'<a>View event archive</a>'};
 
 test('historical NBA engagement stays archived without fabricating an exact date', () => {
   const nba = JSON.parse(fs.readFileSync('data/events.json', 'utf8')).events.find(e => e.id === 'nba-annual-general-conference-2026');
@@ -35,6 +35,7 @@ test('countdown ticks to the event date without inventing a session start time',
 test('an already open page archives the event and removes registration at Lagos midnight', () => {
   const dataContext = {window:{}};
   vm.runInNewContext(fs.readFileSync('data/events-data.js','utf8'), dataContext);
+  dataContext.window.SPEAKING_EVENTS_DATA.events = [event];
   const lists = ['featured','upcoming','past'].map(kind => ({dataset:{eventList:kind},innerHTML:''}));
   const promotion = {hidden:false};
   const archiveNote = {hidden:true};
