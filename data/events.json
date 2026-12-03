@@ -17,38 +17,37 @@
       "description": "The conference programme paired the buyers’ panel with workshops on developing and selling consulting products.",
       "participation": "In person or online",
       "image": {
-        "file": "/assets/events/consulting-business-conference-2026/kelechi-obijiaku-speaker-announcement.webp",
-        "thumbnail": "/assets/events/consulting-business-conference-2026/kelechi-obijiaku-speaker-announcement-480.webp",
-        "original": "/assets/events/consulting-business-conference-2026/kelechi-obijiaku-speaker-announcement.jpg",
-        "width": 904,
-        "height": 1280,
-        "alt": "Personalised speaker announcement for Kelechi Uzoma Obijiaku, Lawyer and Procurement Specialist, presenting Understanding Public Sector Consulting Opportunities at Consulting Business Conference 2026 on 2 December in Lagos."
+        "file": "/assets/events/consulting-business-conference-2026/buyers-conversation.jpg",
+        "original": "/assets/events/consulting-business-conference-2026/buyers-conversation.jpg",
+        "width": 1400,
+        "height": 1050,
+        "caption": "Kelechi Obijiaku speaking on public sector consulting during The Buyers’ Conversation.",
+        "alt": "Kelechi Obijiaku speaking on public sector consulting during The Buyers’ Conversation."
       },
       "gallery": [
         {
-          "file": "/assets/events/consulting-business-conference-2026/conference-speaker-lineup.webp",
-          "original": "/assets/events/consulting-business-conference-2026/conference-speaker-lineup.jpg",
-          "width": 1224,
+          "file": "/assets/events/consulting-business-conference-2026/public-sector-consulting.jpg",
+          "original": "/assets/events/consulting-business-conference-2026/public-sector-consulting.jpg",
+          "width": 1050,
+          "height": 1400,
+          "caption": "Kelechi Obijiaku addressing the audience during the buyers’ panel.",
+          "alt": "Kelechi Obijiaku addressing the audience during the buyers’ panel."
+        },
+        {
+          "file": "/assets/events/consulting-business-conference-2026/panel-discussion.jpg",
+          "original": "/assets/events/consulting-business-conference-2026/panel-discussion.jpg",
+          "width": 960,
           "height": 1280,
-          "alt": "Consulting Business Conference 2026 speaker lineup, including Kelechi Uzoma Obijiaku, hosted by School of Consulting at Lagos Marriott Hotel, Ikeja.",
-          "caption": "Conference speaker lineup"
+          "caption": "Panellists and delegates applaud during The Buyers’ Conversation.",
+          "alt": "Panellists and delegates applaud during The Buyers’ Conversation."
         },
         {
-          "file": "/assets/events/consulting-business-conference-2026/conference-registration-offers.webp",
-          "original": "/assets/events/consulting-business-conference-2026/conference-registration-offers.jpg",
-          "width": 1254,
-          "height": 1254,
-          "alt": "Original conference registration flyer advertising in-person and online offers with an expiry date of 30 November 2026.",
-          "caption": "Original registration flyer · printed offer deadline: 30 November 2026",
-          "expiresOn": "2026-11-30"
-        },
-        {
-          "file": "/assets/events/consulting-business-conference-2026/original-seven-day-countdown.webp",
-          "original": "/assets/events/consulting-business-conference-2026/original-seven-day-countdown.jpg",
-          "width": 1254,
-          "height": 1254,
-          "alt": "Original seven-days-to-go speaker promotional flyer for Consulting Business Conference 2026; preserved as conference artwork, not a live countdown.",
-          "caption": "Original seven-day promotional artwork · not a live countdown"
+          "file": "/assets/events/consulting-business-conference-2026/conference-group.jpg",
+          "original": "/assets/events/consulting-business-conference-2026/conference-group.jpg",
+          "width": 1400,
+          "height": 1050,
+          "caption": "Group photograph at the inaugural Consulting Business Conference in Lagos.",
+          "alt": "Group photograph at the inaugural Consulting Business Conference in Lagos."
         }
       ],
       "summary": "The conference magazine profiles Kelechi on page 23. Page 5 sets his subject in the wider programme, alongside discussions of how organisations choose consultants, opportunities across Africa and the impact of AI on consulting.",
@@ -60,8 +59,8 @@
       "metaDescription": "Kelechi Obijiaku spoke on public sector consulting opportunities at the inaugural Consulting Business Conference in Ikeja, Lagos, on 2 December 2026.",
       "archived": true,
       "representation": "The School of Consulting held its successful inaugural Consulting Business Conference on 2 December 2026 at the Lagos Marriott Hotel in Ikeja. Kelechi Uzoma Obijiaku spoke on how consulting firms can identify and compete for public sector assignments.",
-      "primaryCaption": "Original speaker announcement",
-      "galleryHeading": "Conference artwork and speaker lineup"
+      "primaryCaption": "The Buyers’ Conversation",
+      "galleryHeading": "Photographs from the conference"
     },
     {
       "id": "nba-annual-general-conference-2026",
