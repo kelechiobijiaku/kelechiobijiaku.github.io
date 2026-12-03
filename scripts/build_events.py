@@ -144,10 +144,11 @@ def schema(event, now):
         "image": [BASE + event["image"]["original"]] + [BASE + im["original"] for im in event.get("gallery", [])]
     }
     if event.get("date"):
-        result.update({"startDate": event["date"], "endDate": event.get("endDate", event["date"]), "eventStatus": "https://schema.org/EventScheduled"})
+        result.update({"startDate": event["date"], "endDate": event.get("endDate", event["date"])})
     if event.get("registrationUrl"):
         result["location"].append({"@type": "VirtualLocation", "url": event["registrationUrl"]})
     if phase(event, now) != "past":
+        result["eventStatus"] = "https://schema.org/EventScheduled"
         result["offers"] = {"@type": "Offer", "url": event["registrationUrl"]}
     return result
 
@@ -201,6 +202,8 @@ def archive_page(event, now):
     values.update({
         "HEAD": head(event["title"] + " | Kelechi Obijiaku", event["metaDescription"], BASE + event_url(event), event["image"], graph),
         "DISPLAY_DATE": esc(event["displayDate"]), "HEADER": header(), "FOOTER": FOOTER, "LIGHTBOX": LIGHTBOX,
+        "PRIMARY_CAPTION": esc(event.get("primaryCaption", "Conference photograph")),
+        "GALLERY_HEADING": esc(event.get("galleryHeading", "From the stage and the session")),
         "PRIMARY_IMAGE": image_link(event["image"]), "SOURCE_ORIGINAL": esc(event["image"].get("sourceOriginal", event["image"]["original"])),
         "GALLERY": ''.join(gallery), "VIDEOS": video_section(event), "MATERIALS": materials(event)
     })
