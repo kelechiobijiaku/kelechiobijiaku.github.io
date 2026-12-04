@@ -5,7 +5,7 @@
     "description": "Independent perspectives on public procurement, procurement law, contract management, governance and institutional reform, by Kelechi Uzoma Obijiaku.",
     "url": "https://kelechiobijiaku.com/procure2save/",
     "newsletterUrl": "https://www.linkedin.com/newsletters/procure2save-7061017714391228416/",
-    "updated": "2026-11-29",
+    "updated": "2026-12-04",
     "author": {
       "name": "Kelechi Uzoma Obijiaku",
       "url": "https://kelechiobijiaku.com/",
@@ -45,6 +45,33 @@
     }
   ],
   "articles": [
+    {
+      "id": "a-quota-is-not-a-contract",
+      "url": "/procure2save/a-quota-is-not-a-contract/",
+      "title": "A Quota Is Not a Contract: What Nigeria Can Learn from Lagos on Gender-Responsive Procurement",
+      "date": "2026-12-04",
+      "websitePublished": "2026-12-04",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/a-quota-is-not-a-contract.html",
+      "coverImage": "/assets/procure2save/a-quota-is-not-a-contract.png",
+      "coverAlt": "Two women in a furniture manufacturing workshop.",
+      "coverWidth": 1672,
+      "coverHeight": 941,
+      "categories": [
+        "inclusive-procurement",
+        "public-procurement",
+        "institutional-reform"
+      ],
+      "featured": true,
+      "introduction": "The Federal Government’s recent announcement of a 30% procurement quota for women-owned and women-led businesses is certainly welcome. Having worked on the development of the Lagos State Gender-Responsive Procurement Policy with UN Women, I know that setting a percentage is perhaps the easiest part of the reform. In this edition of Procure2save, I share some insights from the Lagos experience and my thoughts on how Nigeria can translate this commendable initiative into meaningful economic opportunities for women.",
+      "source": {
+        "platform": "Approved author manuscript",
+        "approvedOn": "2026-12-04",
+        "textSha256": "32c461d0cab25fdcae5bcb1b87fe682142fdc1594afea1b928824cbe1590561a",
+        "coverSha256": "0b3635a98d5448d1e5bca4c1545ad47b421a7023fb1d5ce6d50b421e3d21668a"
+      }
+    },
     {
       "id": "one-market-one-procurement-law",
       "url": "/procure2save/one-market-one-procurement-law/",
