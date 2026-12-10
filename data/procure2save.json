@@ -5,7 +5,7 @@
     "description": "Independent perspectives on public procurement, procurement law, contract management, governance and institutional reform, by Kelechi Uzoma Obijiaku.",
     "url": "https://kelechiobijiaku.com/procure2save/",
     "newsletterUrl": "https://www.linkedin.com/newsletters/procure2save-7061017714391228416/",
-    "updated": "2026-12-04",
+    "updated": "2026-12-10",
     "author": {
       "name": "Kelechi Uzoma Obijiaku",
       "url": "https://kelechiobijiaku.com/",
@@ -45,6 +45,33 @@
     }
   ],
   "articles": [
+    {
+      "id": "beyond-buy-nigerian",
+      "url": "/procure2save/beyond-buy-nigerian/",
+      "title": "Beyond Buy Nigerian: Can Public Procurement Create Nigeria’s Next Billion-Dollar Companies?",
+      "date": "2026-12-10",
+      "websitePublished": "2026-12-10",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/beyond-buy-nigerian.html",
+      "coverImage": "/assets/procure2save/beyond-buy-nigerian.png",
+      "coverAlt": "A cobbler making sandals in Aba, Nigeria. Photograph by Nkwafilms.",
+      "coverWidth": 1920,
+      "coverHeight": 1080,
+      "coverCredit": "A cobbler at work in Aba, Nigeria. Photo: <a href=\"https://commons.wikimedia.org/wiki/User:Nkwafilms\">Nkwafilms</a>, <a href=\"https://commons.wikimedia.org/wiki/File:A_man_in_the_process_of_making_sandals_in_Aba,_Nigeria.png\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>. Original photograph; no modifications.",
+      "categories": [
+        "public-procurement",
+        "contract-management",
+        "institutional-reform",
+        "international-developments"
+      ],
+      "featured": true,
+      "source": {
+        "platform": "Approved author manuscript",
+        "approvedOn": "2026-12-10",
+        "coverSha256": "c2f9c5935d69f1b2131dd9907b37ed299015e02969c2d93294e817be0d1b0934"
+      }
+    },
     {
       "id": "a-quota-is-not-a-contract",
       "url": "/procure2save/a-quota-is-not-a-contract/",

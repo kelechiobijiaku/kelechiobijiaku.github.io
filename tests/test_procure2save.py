@@ -98,8 +98,12 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(item.findtext('title'), a['title'])
             self.assertEqual(item.findtext('guid'), publication.ORIGIN + a['url'])
             full = item.findtext('{http://purl.org/rss/1.0/modules/content/}encoded')
-            # Ignore the leading cover, retaining the entire original body.
+            # Ignore the leading cover and its credit, retaining the original body.
             body = full.split('</p>', 1)[1]
+            if a.get('coverCredit'):
+                credit = '<p>' + a['coverCredit'] + '</p>'
+                self.assertTrue(body.startswith(credit))
+                body = body[len(credit):]
             self.assertEqual(publication.text_hash(body), publication.text_hash(a['body']))
             self.assertIn(publication.ORIGIN + a['coverImage'], full)
             self.assertNotIn('src="/assets/', full)

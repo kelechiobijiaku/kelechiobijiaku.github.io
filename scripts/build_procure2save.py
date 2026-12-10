@@ -118,6 +118,8 @@ def load_data(path=None, include_approved_drafts=False):
         body = local_file(article["contentFile"], "content/procure2save/").read_text()
         parser = ArticleParser()
         parser.feed(body)
+        if article.get("coverCredit"):
+            ArticleParser().feed(article["coverCredit"])
         if not parser.text or not parser.paragraphs:
             raise ValueError(f"Article body is empty: {slug}")
         cover = local_file(article["coverImage"], "/assets/")
@@ -231,7 +233,10 @@ def article_page(article, articles, data):
             original = f'<p class="p2-source">First published on LinkedIn on {pretty_date(article["date"])}. <a href="{esc(article["linkedinUrl"])}" target="_blank" rel="noopener noreferrer">Read the original edition</a>.</p>'
         else:
             original = f'<p class="p2-source">Also published in Procure2save on LinkedIn. <a href="{esc(article["linkedinUrl"])}" target="_blank" rel="noopener noreferrer">Read the LinkedIn edition</a>.</p>'
-    body = template('article.html', TITLE=esc(article['title']), TOPICS=categories_html(article,data), DATE=date_html(article), AUTHOR=esc(pub['author']['name']), COVER=image_html(article,True), BODY=article['body'], SOURCE=original, RELATED=''.join(card(a,data) for a in related_articles(article,articles)), SUBSCRIBE=subscription(data), AUTHOR_BOX=author_box(data))
+    cover = image_html(article,True)
+    if article.get('coverCredit'):
+        cover += '<figcaption>' + article['coverCredit'] + '</figcaption>'
+    body = template('article.html', TITLE=esc(article['title']), TOPICS=categories_html(article,data), DATE=date_html(article), AUTHOR=esc(pub['author']['name']), COVER=cover, BODY=article['body'], SOURCE=original, RELATED=''.join(card(a,data) for a in related_articles(article,articles)), SUBSCRIBE=subscription(data), AUTHOR_BOX=author_box(data))
     schema = {"@context":"https://schema.org", "@type":"Article", "@id":ORIGIN+article['url']+'#article', "headline":article['title'], "description":article['description'], "url":ORIGIN+article['url'], "mainEntityOfPage":{"@type":"WebPage", "@id":ORIGIN+article['url']}, "datePublished":article['date'], "dateModified":article.get('modified',article['date']), "author":{"@type":"Person", "@id":ORIGIN+'/#person', "name":pub['author']['name'], "url":pub['author']['url'], "sameAs":pub['author']['linkedinUrl']}, "publisher":{"@type":"Organization", "name":pub['name'], "url":pub['url']}, "image":{"@type":"ImageObject", "url":urljoin(ORIGIN,article['coverImage']), "width":article['coverWidth'], "height":article['coverHeight']}, "articleSection":[c['name'] for c in data['categories'] if c['id'] in article['categories']], "inLanguage":"en", "wordCount":len(article['text'].split()), "articleBody":article['text'], "isPartOf":{"@type":"CreativeWorkSeries", "name":pub['name'], "url":pub['url'], "sameAs":pub['newsletterUrl']}}
     if article.get('linkedinUrl'):
         schema['isBasedOn' if article.get('source', {}).get('platform') == 'LinkedIn' else 'sameAs'] = article['linkedinUrl']
@@ -301,6 +306,8 @@ def rss(data, articles):
     for a in articles:
         absolute_body = re.sub(r'(href|src)="(/[^\"]*)"',lambda m:f'{m[1]}="{esc(urljoin(ORIGIN,html.unescape(m[2])))}"',a['body'])
         full = f'<p><img src="{urljoin(ORIGIN,a["coverImage"])}" alt="{esc(a["coverAlt"])}"></p>'+absolute_body
+        if a.get('coverCredit'):
+            full = full.replace('</p>', '</p><p>' + a['coverCredit'] + '</p>', 1)
         original = f'<link xmlns="http://www.w3.org/2005/Atom" href="{esc(a["linkedinUrl"])}" rel="related"/>' if a.get('linkedinUrl') else ''
         cats = ''.join(f'<category>{esc(c["name"])}</category>' for c in data['categories'] if c['id'] in a['categories'])
         mime = 'image/png' if a['coverImage'].endswith('.png') else 'image/jpeg'

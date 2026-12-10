@@ -93,6 +93,7 @@
 .p2-byline>a{font-size:.875rem;font-weight:600}
 .p2-article-cover{margin:34px 0 46px}
 .p2-article-cover img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#f3f5f6}
+.p2-article-cover figcaption{margin-top:12px;font-size:.875rem;line-height:1.6;color:var(--p2-muted)}
 .p2-article-body,.p2-article-end{max-width:760px;margin:0 auto}
 .p2-article-body{font:1.125rem/1.9 'DM Sans',Arial,sans-serif;color:#263b49;overflow-wrap:anywhere}
 .p2-article-body p{margin:0 0 1.35em}
