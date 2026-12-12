@@ -1,6 +1,8 @@
 .documents-page{--doc-muted:#53646f;--doc-border:#d9e0e4;background:#fff;font-size:1rem}
 .documents-page [hidden]{display:none!important}
 .documents-page .top{gap:1.5rem}
+.documents-page .menu{display:none}
+.documents-page .top>.doc-back{margin:0}
 .documents-page nav a{font-size:.875rem}
 .documents-page a:focus-visible,.documents-page button:focus-visible,.documents-page input:focus-visible,.documents-page select:focus-visible,.documents-page summary:focus-visible{outline:3px solid #9f783c;outline-offset:4px}
 .documents-page .doc-skip{position:fixed;top:-6rem;left:1rem;background:#fff;padding:.7rem 1rem;z-index:30}
@@ -82,6 +84,7 @@
 .doc-prep-result li{margin:.7rem 0}
 .doc-prep-status{background:#f2f5f7;padding:1rem;margin-top:1rem}
 @media(min-width:1001px){.documents-page .top nav{max-width:48rem;justify-content:flex-end;gap:.5rem 1rem}}
+@media(max-width:1000px){.documents-page .menu{display:block}}
 @media(max-width:850px){.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.doc-reader-note{margin:1.5rem 5% 3rem}}
 @media(max-width:600px){.doc-hero{padding:3.5rem 6%}.doc-hero h1{font-size:2.8rem}.doc-section-heading{align-items:flex-start}.doc-grid{grid-template-columns:1fr}.doc-filters{display:block}.doc-category-label{margin-top:1rem}.doc-count{white-space:normal;text-align:right}.doc-collection{padding:2.5rem 6%}.doc-empty{padding:1.5rem}.doc-toolbar{padding:.8rem}.doc-page-controls{gap:.45rem}.doc-page-controls button{padding:.65rem .7rem}.doc-page-controls label{font-size:.875rem}.doc-reader{padding:0 2%}.doc-viewport{padding:.4rem;max-height:70vh}.doc-form{padding:1.3rem}.doc-form-grid{grid-template-columns:1fr}.doc-prep-result{padding:1.3rem}.documents-page .logo{font-size:.875rem;letter-spacing:.08em}}
 @media print{.doc-reader,.doc-prep-result,.doc-form{display:none!important}.doc-reader-note:before{content:"Reading copies are available at kelechiobijiaku.com/documents/."}.documents-page .top,.documents-page footer{display:none}}
