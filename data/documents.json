@@ -1,3 +1,80 @@
 {
-  "documents": []
+  "documents": [
+    {
+      "id": "lead-city-phd-admission-letter",
+      "title": "PhD Admission Letter — Lead City University",
+      "category": "credentials",
+      "description": "Admission letter dated 28 August 2026 offering Kelechi Uzoma Obijiaku provisional admission to the PhD programme in Procurement and Supply Chain Management for the 2026/2027 academic session. The residential address and personal reference number are concealed.",
+      "institution": "Lead City University",
+      "year": "2026",
+      "author": "Kelechi Uzoma Obijiaku",
+      "url": "/documents/lead-city-phd-admission-letter/",
+      "pages": [
+        {
+          "src": "/assets/documents/lead-city-phd-admission-letter/page-0001.webp",
+          "width": 1601,
+          "height": 2400,
+          "text": "Lead City University (LCU), Ibadan\nOffice of the Registrar\n\n[Personal reference number concealed.]\n28 August 2026\n\nOBIJIAKU Kelechi Uzoma\n[Residential address concealed.]\n\nDear Mr. Obijiaku,\n\nAdmission for Higher Degree Programme for 2026/2027 Academic Session\n\nWith reference to your application for admission for a higher degree programme, it is my pleasure to inform you that you have been offered admission to the Faculty of Management and Social Sciences, Department of Management and Accounting to pursue a postgraduate degree in Doctor of Philosophy (PhD) in Procurement and Supply Chain Management with effect from 2026/2027 Academic Session.\n\nPlease take note of the following conditions relating to your registration:\n\n1. The 2026/2027 Academic session begins on Monday 28 September 2026. The programme will be offered on both Full-Time (minimum of six semesters) and Part-Time (minimum of eight semesters) basis. Normal registration for courses is in progress. Late registration attracts a N20,000 penalty, while extremely late registration attracts a N50,000 penalty. You are required to register for your programme within the first three weeks of the semester and renew registration every semester until you complete your programme.\n\n2. You will be required to make the appropriate payment in accordance with the enclosed payment schedule, obtain the Bursary's financial clearance on your receipt and attach it to your Registration Form. Fees are non-refundable, non-transferable and subject to change during the programme.\n\n3. This admission is provisional and subject to the candidate meeting the eligibility criteria for each programme as approved by the Senate of the University. If the eligibility criteria have been breached, the admission is null and void and of no effect.\n\n4. The offer is made on the understanding that you would abide by the University's charter, rules and regulations.\n\n5. Your three referees and Degree/PGD transcript are to reach the Secretary, Postgraduate School, Lead City University, Ibadan within two weeks from the date of the letter.\n\nThe letter refers to an attached fee schedule.\n\nYours faithfully,\nDr. (Mrs.) Oyebola O. Ayeni\nRegistrar\n\n[Registrar's signature and University stamp.]"
+        }
+      ],
+      "publishedDate": "2026-12-12"
+    },
+    {
+      "id": "master-of-laws-certificate",
+      "title": "Master of Laws (LL.M.) Certificate",
+      "category": "credentials",
+      "description": "University of Lagos certificate confirming the award of the Master of Laws (LL.M.) degree to Kelechi Uzoma Obijiaku on 26 June 2019. The certificate reference is concealed in this public reading copy.",
+      "institution": "University of Lagos",
+      "year": "2019",
+      "author": "Kelechi Uzoma Obijiaku",
+      "url": "/documents/master-of-laws-certificate/",
+      "pages": [
+        {
+          "src": "/assets/documents/master-of-laws-certificate/page-0001.webp",
+          "width": 1601,
+          "height": 2388,
+          "text": "University of Lagos\n\nObijiaku, Kelechi Uzoma\n\nof the School of Postgraduate Studies, having completed the course of study approved by the University and satisfactorily fulfilled the prescribed requirements, has been admitted by the Senate on 26 June 2019 to the degree of Master of Laws.\n\n[University seal and authorised signatures of the Registrar and Vice-Chancellor.]\n[Certificate reference concealed in the public reading copy.]"
+        }
+      ],
+      "publishedDate": "2026-12-12"
+    },
+    {
+      "id": "msc-procurement-management-certificate",
+      "title": "MSc Procurement Management Certificate — Distinction",
+      "category": "credentials",
+      "description": "University of Lagos certificate confirming the award of the Master of Science in Procurement Management, with Distinction, on 30 October 2024. Personal reference numbers are concealed in this public reading copy.",
+      "institution": "University of Lagos",
+      "year": "2024",
+      "author": "Kelechi Uzoma Obijiaku",
+      "url": "/documents/msc-procurement-management-certificate/",
+      "pages": [
+        {
+          "src": "/assets/documents/msc-procurement-management-certificate/page-0001.webp",
+          "width": 1601,
+          "height": 2190,
+          "text": "University of Lagos\n\nObijiaku, Kelechi Uzoma\n\nof the School of Postgraduate Studies, having completed the course of study approved by the University and satisfied all requirements for the award of a degree, has on 30 October 2024 been admitted by the Senate to the degree of Master of Science, Procurement Management (Distinction).\n\n[University seal and authorised signatures.]\n[Personal reference numbers concealed in the public reading copy.]"
+        }
+      ],
+      "publishedDate": "2026-12-12"
+    },
+    {
+      "id": "cips-advanced-practitioner-corporate-award",
+      "title": "CIPS Advanced Practitioner Corporate Award",
+      "category": "credentials",
+      "description": "Certificate confirming the award of the CIPS Advanced Practitioner Corporate Award to Kelechi Obijiaku, achieved on 11 December 2026. The verification QR code is concealed in this public reading copy.",
+      "institution": "Chartered Institute of Procurement & Supply (CIPS)",
+      "year": "2026",
+      "author": "Kelechi Uzoma Obijiaku",
+      "url": "/documents/cips-advanced-practitioner-corporate-award/",
+      "pages": [
+        {
+          "src": "/assets/documents/cips-advanced-practitioner-corporate-award/page-0001.webp",
+          "width": 1600,
+          "height": 2319,
+          "text": "Chartered Institute of Procurement & Supply (CIPS)\n\nThis is to certify that Kelechi Obijiaku has been awarded the Advanced Practitioner Corporate Award.\n\nAchievement date: 11 December 2026.\n\nBen Farrell MBE, CIPS Group CEO.\n\nCIPS is recognised and regulated as an Awarding Body in England by Ofqual.\n\n[Verification QR code concealed in the public reading copy.]"
+        }
+      ],
+      "publishedDate": "2026-12-12"
+    }
+  ]
 }
