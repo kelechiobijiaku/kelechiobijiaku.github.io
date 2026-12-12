@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prepare a document | Kelechi Obijiaku</title><meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/documents/documents.css">
+</head>
+<body class="documents-page">
+  <header class="top"><a class="logo" href="/">Kelechi Obijiaku</a><a class="doc-back" href="/documents/">View document collection</a></header>
+  <main class="doc-prep">
+    <p class="doc-eyebrow">PUBLISHER TOOLS</p><h1>Prepare a reading copy.</h1>
+    <div class="doc-upload-copy"><p>Choose a PDF or certificate image, review the watermarked copy, then publish it through your GitHub account. Documents become public only after you commit the prepared files to the website repository.</p><p>The original file is processed in your browser. Only page images and the details you enter go into the upload kit. Word documents should first be exported to PDF.</p><p>Before choosing a file, conceal any personal numbers, signatures or participant information you do not want to publish. Reading copies can still be captured or saved by visitors.</p></div>
+    <form id="prepare-document" class="doc-form">
+      <div class="doc-form-grid">
+        <label class="wide" for="source-file">Document<input id="source-file" name="source" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp" required><span class="doc-help">PDF, JPG, PNG or WebP · maximum 30 MB and 300 pages. One document per kit.</span></label>
+        <label class="wide" for="document-title">Title<input id="document-title" name="title" maxlength="240" required></label>
+        <label for="document-kind">Category<select id="document-kind" name="category"><option value="credentials">Credentials</option><option value="research">Research</option><option value="selected-work">Selected work</option></select></label>
+        <label for="document-year">Year (optional)<input id="document-year" name="year" type="text" inputmode="numeric" pattern="(?:19|20)[0-9]{2}" maxlength="4" placeholder="2026"></label>
+        <label class="wide" for="document-institution">Institution or organisation (optional)<input id="document-institution" name="institution" maxlength="200"></label>
+        <label class="wide" for="document-description">Short description<textarea id="document-description" name="description" rows="3" maxlength="2000" required></textarea></label>
+        <label class="wide" for="document-slug">Document address<input id="document-slug" name="id" maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="msc-procurement-dissertation" required><span class="doc-help">Appears at kelechiobijiaku.com/documents/your-address/ · use lowercase letters, numbers and hyphens.</span></label>
+      </div>
+      <label class="doc-confirm"><input name="includeText" type="checkbox"><span>Include accessible page text from the PDF. Review the extracted text before publishing; covering text visually does not remove it from a PDF.</span></label>
+      <label class="doc-confirm"><input name="confirmPublic" type="checkbox" required><span>I have reviewed this document and want its reading copy and description to be publicly available.</span></label>
+      <button id="prepare-button" type="submit">Prepare reading copy</button>
+      <p id="prepare-progress" class="doc-progress" role="status" aria-live="polite"></p>
+      <p id="prepare-error" class="doc-error" role="alert" hidden></p>
+    </form>
+    <section id="prepare-result" class="doc-prep-result" hidden aria-labelledby="kit-heading">
+      <h2 id="kit-heading">Review your reading copy</h2><p id="kit-summary"></p>
+      <label for="preview-page">Preview page<select id="preview-page"></select></label>
+      <img id="prepared-preview" class="doc-prep-preview" alt="Preview of the watermarked reading copy">
+      <details id="preview-text-panel" class="doc-page-text" hidden><summary>Review extracted page text</summary><p id="preview-text"></p></details>
+      <p class="doc-help">Check the copy before publishing. The upload kit contains watermarked page images, accessible text where available and a document description. It contains no original PDF or Word file.</p>
+      <div class="doc-prep-actions"><a id="save-kit" class="doc-button" download>Save upload kit</a><a id="github-upload" class="doc-button" href="https://github.com/kelechiobijiaku/kelechiobijiaku.github.io/upload/main" target="_blank" rel="noopener noreferrer">Open GitHub upload</a></div>
+      <ol><li>Save the upload kit, then unzip it on your device.</li><li>Open GitHub upload and sign in to the account that owns the website. Drag the extracted <strong>assets</strong> folder into the upload area. Keep its folder structure.</li><li>Commit the files to <strong>main</strong>. The website will build the reading copy and add it to the collection automatically.</li><li>Allow the website update to finish, then check <a id="published-document">your document page</a>.</li></ol>
+      <p class="doc-prep-status">Only a GitHub account with write access to the website can publish. Preparing or saving a kit does not publish the document.</p>
+    </section>
+    <noscript><p>Enable JavaScript to prepare document pages, or send the files to your website editor.</p></noscript>
+  </main>
+  <footer><span>© Kelechi Uzoma Obijiaku</span><a href="/documents/">Documents &amp; Research</a></footer>
+  <script type="module" src="/documents/prepare/prepare.mjs"></script>
+</body>
+</html>

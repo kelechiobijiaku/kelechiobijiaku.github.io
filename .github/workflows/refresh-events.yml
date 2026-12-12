@@ -12,6 +12,11 @@ on:
       - data/procure2save.json
       - content/procure2save/**
       - assets/procure2save/**
+      - assets/documents/**
+      - templates/documents/**
+      - documents/**
+      - scripts/build_documents.py
+      - tests/test_documents.py
       - scripts/build_events.py
       - scripts/build_procure2save.py
       - scripts/prepare_publication.py
@@ -48,11 +53,15 @@ jobs:
           python scripts/build_procure2save.py
           python -m unittest discover -s tests -p 'test_procure2save.py'
           node --test tests/events.test.cjs
+      - name: Build and check document collection
+        run: |
+          python scripts/build_documents.py
+          python -m unittest discover -s tests -p 'test_documents.py'
       - name: Save date changes and refresh GitHub Pages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add index.html speaking.html events/ data/events-data.js sitemap.xml publications.html procure2save/ data/procure2save-search.json
+          git add index.html speaking.html events/ data/events-data.js sitemap.xml publications.html procure2save/ data/procure2save-search.json data/documents.json documents/
           if git diff --cached --quiet; then
             echo 'Event and publication pages are current.'
             exit 0
