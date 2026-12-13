@@ -36,8 +36,13 @@ def read_document(path, root=ROOT):
     pages = raw.get("pages")
     if not isinstance(pages, list) or not 1 <= len(pages) <= 300:
         raise ValueError(f"Expected 1–300 page images: {path}")
+    thumbnail = raw.get("thumbnail")
+    if thumbnail is not None and (not isinstance(thumbnail, dict) or thumbnail.get("file") != "cover.webp"):
+        raise ValueError("Thumbnail must be a prepared cover.webp image")
     # Reject a source PDF/Word file even if someone accidentally drops it alongside the kit.
     allowed_files = {"document.json"} | {p.get("file", "") for p in pages if isinstance(p, dict)}
+    if thumbnail is not None:
+        allowed_files.add("cover.webp")
     for entry in path.parent.iterdir():
         if entry.name not in allowed_files:
             raise ValueError(f"Unexpected file in reading copy: {entry.name}. Publish page images only.")
@@ -66,6 +71,17 @@ def read_document(path, root=ROOT):
             raise ValueError(f"Not a supported page image: {filename}")
         result["pages"].append({"src": f"/assets/documents/{ident}/{filename}", "width": width, "height": height,
                                 "text": text_field(page, "text", maximum=50000)})
+    if thumbnail is not None:
+        width, height = thumbnail.get("width"), thumbnail.get("height")
+        if any(type(n) is not int or not 1 <= n <= 10000 for n in (width, height)):
+            raise ValueError("Invalid thumbnail dimensions")
+        cover_path = path.parent / "cover.webp"
+        signature = cover_path.read_bytes()[:12] if cover_path.is_file() else b""
+        if not (signature.startswith(b"RIFF") and signature[8:12] == b"WEBP"):
+            raise ValueError("Thumbnail is missing or is not a WebP image")
+        result["thumbnail"] = {"src": f"/assets/documents/{ident}/cover.webp", "width": width, "height": height}
+    else:
+        result["thumbnail"] = {key: result["pages"][0][key] for key in ("src", "width", "height")}
     return result
 
 
@@ -84,7 +100,8 @@ def build(root=ROOT):
         category = CATEGORIES[doc["category"]]
         meta = " · ".join(filter(None, [doc["institution"], doc["year"], f'{len(doc["pages"])} page' + ("s" if len(doc["pages"]) != 1 else "")]))
         search = " ".join([doc["title"], doc["description"], doc["institution"], category, doc["year"]])
-        cards.append(f'''<article class="doc-card" data-document-category="{esc(doc['category'])}" data-document-search="{esc(search)}"><p class="doc-eyebrow">{esc(category)}</p><h3><a href="{doc['url']}">{esc(doc['title'])}</a></h3><p class="doc-card-meta">{esc(meta)}</p><p>{esc(doc['description'])}</p><a class="doc-read-link" href="{doc['url']}">Read online<span class="doc-link-title" hidden>: {esc(doc['title'])}</span></a></article>''')
+        cover = doc["thumbnail"]
+        cards.append(f'''<article class="doc-card" data-document-category="{esc(doc['category'])}" data-document-search="{esc(search)}"><a class="doc-cover" href="{doc['url']}" aria-label="Read {esc(doc['title'])}"><img src="{esc(cover['src'])}" alt="Front page of {esc(doc['title'])}" width="{cover['width']}" height="{cover['height']}" loading="lazy" decoding="async"></a><div class="doc-card-body"><p class="doc-eyebrow">{esc(category)}</p><h3><a href="{doc['url']}">{esc(doc['title'])}</a></h3><p class="doc-card-meta">{esc(meta)}</p><p>{esc(doc['description'])}</p><a class="doc-read-link" href="{doc['url']}">Read online<span class="doc-link-title" hidden>: {esc(doc['title'])}</span></a></div></article>''')
         output = root / "documents" / doc["id"] / "index.html"
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(fill(reader_template, {"HEADER": HEADER, "ID": doc["id"], "TITLE": esc(doc["title"]), "DESCRIPTION": esc(doc["description"]), "CATEGORY": esc(category), "META": esc("Kelechi Uzoma Obijiaku · " + meta)}))

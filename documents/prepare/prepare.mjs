@@ -91,6 +91,22 @@ async function convertPDF(file, includeText) {
   }
 }
 
+async function coverThumbnail(page) {
+  const bitmap = await createImageBitmap(page.blob);
+  try {
+    const scale = Math.min(480 / bitmap.width, 720 / bitmap.height, 1);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", .85));
+    if (!blob || blob.type !== "image/webp") return null;
+    return {blob, width:canvas.width, height:canvas.height};
+  } finally {
+    bitmap.close();
+  }
+}
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
   error.hidden = true; result.hidden = true;
@@ -124,6 +140,11 @@ form.addEventListener("submit", async event => {
     metadata.pages = pages.map((page, i) => ({file:`page-${String(i + 1).padStart(4, "0")}.${page.extension}`, width:page.width, height:page.height, text:page.text}));
     const folder = `assets/documents/${metadata.id}/`;
     const files = pages.map((page, i) => ({name:folder + metadata.pages[i].file, blob:page.blob}));
+    const thumbnail = await coverThumbnail(pages[0]);
+    if (thumbnail) {
+      metadata.thumbnail = {file:"cover.webp", width:thumbnail.width, height:thumbnail.height};
+      files.push({name:folder + "cover.webp", blob:thumbnail.blob});
+    }
     files.push({name:folder + "document.json", blob:new Blob([JSON.stringify(metadata, null, 2) + "\n"], {type:"application/json"})});
     progress.textContent = "Packaging the reading copy…";
     const zip = await createZip(files);

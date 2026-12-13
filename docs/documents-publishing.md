@@ -9,7 +9,7 @@ Publisher preparation tool: https://kelechiobijiaku.com/documents/prepare/
 1. Use a publication copy approved for public viewing. Remove private identifiers and research participant information permanently before preparing it. Export Word documents to PDF first.
 2. Open the preparation tool. Choose a PDF or JPG/PNG/WebP image, enter the title, category and description, and choose a unique document address.
 3. Accessible PDF page text is optional and off by default. If included, review the extracted text as well as the images: text hidden under a drawn rectangle may still be extractable. Scanned pages have no automatic OCR.
-4. Prepare the copy, inspect each page and save the upload kit. The ZIP contains `assets/documents/<id>/document.json` and watermarked page images. The input PDF/image is never included or uploaded by the tool.
+4. Prepare the copy, inspect each page and save the upload kit. The ZIP contains `assets/documents/<id>/document.json`, watermarked page images and a small front-page preview where supported. The input PDF/image is never included or uploaded by the tool.
 5. Extract the ZIP. At the repository-root GitHub upload page, upload the extracted `assets` folder, preserving all subfolders, then commit to `main`. Do not upload the ZIP itself or the source PDF/Word file. GitHub requires an account with write access. Preparation alone never publishes.
 6. The existing refresh workflow runs `python scripts/build_documents.py`, commits the generated reader pages and catalogue, and requests the normal GitHub Pages build. Check the workflow completes and the public document opens.
 
@@ -22,6 +22,7 @@ Ask the website editor to replace a copy using its existing ID, or replace the d
 ## Reading behavior
 
 - Categories: credentials, research, selected-work.
+- Every collection card shows a clickable preview of the actual first reading page, without cropping its contents. The optional `thumbnail` object in a document manifest describes `cover.webp`, `width` and `height`; without it, the builder uses the first reading page automatically. Covers must be made from the approved public reading copy, preserving any privacy redactions and watermark.
 - Public page: `/documents/<id>/`, with page number links such as `#page=12`.
 - Readers provide page navigation, fit-width and zoom, optional accessible text, and a reproduction enquiry link.
 - Images include a repeated watermark and a copyright footer. The viewer has no PDF download or print controls; its canvas context menu is disabled and the reading area is excluded from the page's print stylesheet.

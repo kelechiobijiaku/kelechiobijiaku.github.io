@@ -12,6 +12,7 @@ spec = importlib.util.spec_from_file_location("build_documents", SITE / "scripts
 builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=")
+WEBP = base64.b64decode("UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAUAmJaQAA3AA/vz0AAA=")
 
 
 class ReadingCollectionTests(unittest.TestCase):
@@ -67,6 +68,27 @@ class ReadingCollectionTests(unittest.TestCase):
         (path.parent / "original.pdf").write_bytes(b"%PDF-secret")
         with self.assertRaisesRegex(ValueError, "Unexpected file"):
             builder.read_document(path, self.root)
+
+    def test_preview_uses_public_reading_page_with_optional_small_cover(self):
+        path = self.document()
+        builder.build(self.root)
+        page = (self.root / "documents/index.html").read_text()
+        self.assertIn('src="/assets/documents/research-copy/page-0001.png"', page)
+        self.assertIn('class="doc-cover" href="/documents/research-copy/"', page)
+        raw = json.loads(path.read_text())
+        raw['thumbnail'] = {'file':'cover.webp', 'width':1, 'height':1}
+        path.write_text(json.dumps(raw))
+        (path.parent / 'cover.webp').write_bytes(WEBP)
+        builder.build(self.root)
+        page = (self.root / "documents/index.html").read_text()
+        self.assertIn('src="/assets/documents/research-copy/cover.webp"', page)
+        self.assertNotIn('.pdf', page)
+
+    def test_preview_cannot_point_to_original_or_outside_file(self):
+        for filename in ('original.pdf', '../cover.webp', 'https://example.org/cover.webp'):
+            path = self.document(thumbnail={'file':filename, 'width':1, 'height':1})
+            with self.assertRaisesRegex(ValueError, 'prepared cover'):
+                builder.read_document(path, self.root)
 
     def test_page_paths_cannot_escape_the_document_folder(self):
         path = self.document(pages=[{"file": "../private.png", "width": 1, "height": 1}])
