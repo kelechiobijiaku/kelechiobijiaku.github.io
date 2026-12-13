@@ -1,0 +1,29 @@
+{
+  "article": "https://kelechiobijiaku.com/global-brief/south-africa-telkom-towers-ppp/",
+  "verifiedOn": "2026-12-13",
+  "publicationDate": "2026-12-13",
+  "primarySource": "https://www.parliament.gov.za/press-releases/committee-chairperson-welcomes-strong-market-response-telkom-towers-rfi-says-interest-must-now-translate-delivery",
+  "pppModelSource": "https://www.parliament.gov.za/index.php/press-releases/media-statement-committee-public-works-notes-announcement-telkom-towers-redevelopment",
+  "occupancySource": "https://www.parliament.gov.za/storage/app/media/Docs/atc/6483e4e1-1aa0-487c-95be-cff0b659d732.pdf",
+  "editorialAdjustments": [
+    "Attribute the welcome specifically to the committee chairperson.",
+    "Use prolonged underuse because Parliament's earlier oversight report records partial occupation followed by evacuation in February 2024.",
+    "Explain the transfer back to the state in the proposed model."
+  ],
+  "photo": {
+    "photographer": "Ihsaan Haffejee",
+    "copyrightHolderOrPublisher": "GroundUp",
+    "sourcePage": "https://groundup.org.za/article/public-works-minister-telkom-towers-police-hq-a-monument-to-inefficient-management/",
+    "originalUrl": "https://groundup.org.za/media/uploads/images/photographers/Ihsaan%20Haffejee/police_building_3.jpeg",
+    "sourcePublicationDate": "2024-11-15",
+    "license": "CC BY-ND 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nd/4.0/",
+    "reuseGuidance": "https://groundup.news/how-image-lib-works/",
+    "originalSha256": "6c82929bea890ff913a9af3b0c9e8f911d68f154be76dc1e7dc6b5c8cc12fb2b",
+    "originalDimensions": [
+      2000,
+      1334
+    ],
+    "modifications": "Proportional resizing and compression only; no crop or compositing."
+  }
+}
