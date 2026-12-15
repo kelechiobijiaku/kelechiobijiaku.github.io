@@ -1,6 +1,30 @@
 {
   "documents": [
     {
+      "id": "mcips-professional-membership",
+      "title": "MCIPS Professional Membership Certificate",
+      "category": "credentials",
+      "description": "Certificate confirming Kelechi Obijiaku’s full professional membership (MCIPS) of CIPS. Membership was confirmed on 15 December 2026; the certificate states an expiry date of 15 April 2027. The membership reference and verification QR code are concealed in this public reading copy.",
+      "institution": "Chartered Institute of Procurement & Supply (CIPS), United Kingdom",
+      "year": "2026",
+      "author": "Kelechi Uzoma Obijiaku",
+      "url": "/documents/mcips-professional-membership/",
+      "pages": [
+        {
+          "src": "/assets/documents/mcips-professional-membership/page-0001.webp",
+          "width": 1489,
+          "height": 2158,
+          "text": "Chartered Institute of Procurement & Supply (CIPS)\n\nThis is to certify that Kelechi Obijiaku is a Member (MCIPS) of the Chartered Institute of Procurement & Supply.\n\nGiven under our hand and seal.\nBen Farrell, CIPS CEO.\n\nDate of expiry: 15 April 2027.\n\n[Membership reference and verification QR code concealed in the public reading copy.]"
+        }
+      ],
+      "publishedDate": "2026-12-15",
+      "thumbnail": {
+        "src": "/assets/documents/mcips-professional-membership/cover.webp",
+        "width": 480,
+        "height": 696
+      }
+    },
+    {
       "id": "lagos-procurement-law-2021-commentary",
       "title": "The Lagos State Public Procurement Law, 2021 — Legal & Practical Commentary",
       "category": "selected-work",
@@ -664,30 +688,6 @@
         "src": "/assets/documents/msc-procurement-management-certificate/cover.webp",
         "width": 480,
         "height": 657
-      }
-    },
-    {
-      "id": "cips-advanced-practitioner-corporate-award",
-      "title": "CIPS Advanced Practitioner Corporate Award",
-      "category": "credentials",
-      "description": "Certificate confirming the award of the CIPS Advanced Practitioner Corporate Award to Kelechi Obijiaku, achieved on 11 December 2026. The verification QR code is concealed in this public reading copy.",
-      "institution": "Chartered Institute of Procurement & Supply (CIPS)",
-      "year": "2026",
-      "author": "Kelechi Uzoma Obijiaku",
-      "url": "/documents/cips-advanced-practitioner-corporate-award/",
-      "pages": [
-        {
-          "src": "/assets/documents/cips-advanced-practitioner-corporate-award/page-0001.webp",
-          "width": 1600,
-          "height": 2319,
-          "text": "Chartered Institute of Procurement & Supply (CIPS)\n\nThis is to certify that Kelechi Obijiaku has been awarded the Advanced Practitioner Corporate Award.\n\nAchievement date: 11 December 2026.\n\nBen Farrell MBE, CIPS Group CEO.\n\nCIPS is recognised and regulated as an Awarding Body in England by Ofqual.\n\n[Verification QR code concealed in the public reading copy.]"
-        }
-      ],
-      "publishedDate": "2026-12-12",
-      "thumbnail": {
-        "src": "/assets/documents/cips-advanced-practitioner-corporate-award/cover.webp",
-        "width": 480,
-        "height": 696
       }
     }
   ]

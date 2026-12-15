@@ -104,15 +104,12 @@ def build(root=ROOT):
         cards.append(f'''<article class="doc-card" data-document-category="{esc(doc['category'])}" data-document-search="{esc(search)}"><a class="doc-cover" href="{doc['url']}" aria-label="Read {esc(doc['title'])}"><img src="{esc(cover['src'])}" alt="Front page of {esc(doc['title'])}" width="{cover['width']}" height="{cover['height']}" loading="lazy" decoding="async"></a><div class="doc-card-body"><p class="doc-eyebrow">{esc(category)}</p><h3><a href="{doc['url']}">{esc(doc['title'])}</a></h3><p class="doc-card-meta">{esc(meta)}</p><p>{esc(doc['description'])}</p><a class="doc-read-link" href="{doc['url']}">Read online<span class="doc-link-title" hidden>: {esc(doc['title'])}</span></a></div></article>''')
         output = root / "documents" / doc["id"] / "index.html"
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(fill(reader_template, {"HEADER": HEADER, "ID": doc["id"], "TITLE": esc(doc["title"]), "DESCRIPTION": esc(doc["description"]), "CATEGORY": esc(category), "META": esc("Kelechi Uzoma Obijiaku · " + meta)}))
+        selected_template = (root / "templates/documents/membership.html").read_text() if doc["id"] == "mcips-professional-membership" else reader_template
+        output.write_text(fill(selected_template, {"HEADER": HEADER, "ID": doc["id"], "TITLE": esc(doc["title"]), "DESCRIPTION": esc(doc["description"]), "CATEGORY": esc(category), "META": esc("Kelechi Uzoma Obijiaku · " + meta)}))
     empty = "" if documents else '''<div class="doc-empty"><h3>The collection is being prepared.</h3><p>Selected certificates, theses and professional work will appear here as reading copies are added.</p><div class="doc-empty-categories" aria-label="Collection categories"><span>Credentials</span><span>Research</span><span>Selected work</span></div><p>In the meantime, <a href="/research.html">explore the research interests</a> or <a href="/procure2save/">read Procure2save</a>.</p></div>'''
     template = (root / "templates/documents/index.html").read_text()
     (root / "documents").mkdir(exist_ok=True)
     (root / "documents/index.html").write_text(fill(template, {"HEADER": HEADER, "COUNT": f"{len(documents)} document" + ("s" if len(documents) != 1 else ""), "CARDS": "\n".join(cards), "EMPTY": empty}))
-    # Membership is confirmed; its certificate and badge are not yet reading copies.
-    membership = root / "documents/mcips-professional-membership/index.html"
-    membership.parent.mkdir(parents=True, exist_ok=True)
-    membership.write_text(fill((root / "templates/documents/membership.html").read_text(), {"HEADER": HEADER}))
     (root / "data/documents.json").write_text(json.dumps({"documents": documents}, ensure_ascii=False, indent=2) + "\n")
     # Remove generated reader pages for withdrawn documents, preserving the upload preparation tool.
     current = {d["id"] for d in documents}
@@ -122,7 +119,7 @@ def build(root=ROOT):
     sitemap_path = root / "sitemap.xml"
     sitemap = sitemap_path.read_text()
     sitemap = re.sub(r"\s*<url>\s*<loc>https://kelechiobijiaku\.com/documents/(?:[^<]*)</loc>.*?</url>", "", sitemap, flags=re.S)
-    urls = [BASE + "/documents/", BASE + "/documents/mcips-professional-membership/"] + [BASE + d["url"] for d in documents]
+    urls = [BASE + "/documents/"] + [BASE + d["url"] for d in documents]
     sitemap = sitemap.replace("</urlset>", "".join(f"  <url><loc>{esc(url)}</loc></url>\n" for url in urls) + "</urlset>")
     ET.fromstring(sitemap)
     sitemap_path.write_text(sitemap)
