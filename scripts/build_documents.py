@@ -12,7 +12,7 @@ BASE = "https://kelechiobijiaku.com"
 CATEGORIES = {"credentials": "Credentials", "research": "Research", "selected-work": "Selected work"}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 IMAGE = re.compile(r"page-\d{4}\.(webp|jpg|png)\Z")
-HEADER = '''<header class="top"><a class="logo" href="/">Kelechi Obijiaku</a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/research.html">Research</a><a href="/documents/" aria-current="page">Documents &amp; Research</a><a href="/procure2save/">Procure2save</a><a href="/speaking.html">Speaking &amp; Events</a><a href="/#contact">Contact</a></nav></header>'''
+HEADER = '''<header class="top"><a class="logo" href="/">Kelechi Obijiaku, MCIPS</a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/research.html">Research</a><a href="/documents/" aria-current="page">Documents &amp; Research</a><a href="/procure2save/">Procure2save</a><a href="/speaking.html">Speaking &amp; Events</a><a href="/#contact">Contact</a></nav></header>'''
 
 
 def esc(value):
@@ -109,6 +109,10 @@ def build(root=ROOT):
     template = (root / "templates/documents/index.html").read_text()
     (root / "documents").mkdir(exist_ok=True)
     (root / "documents/index.html").write_text(fill(template, {"HEADER": HEADER, "COUNT": f"{len(documents)} document" + ("s" if len(documents) != 1 else ""), "CARDS": "\n".join(cards), "EMPTY": empty}))
+    # Membership is confirmed; its certificate and badge are not yet reading copies.
+    membership = root / "documents/mcips-professional-membership/index.html"
+    membership.parent.mkdir(parents=True, exist_ok=True)
+    membership.write_text(fill((root / "templates/documents/membership.html").read_text(), {"HEADER": HEADER}))
     (root / "data/documents.json").write_text(json.dumps({"documents": documents}, ensure_ascii=False, indent=2) + "\n")
     # Remove generated reader pages for withdrawn documents, preserving the upload preparation tool.
     current = {d["id"] for d in documents}
@@ -118,7 +122,7 @@ def build(root=ROOT):
     sitemap_path = root / "sitemap.xml"
     sitemap = sitemap_path.read_text()
     sitemap = re.sub(r"\s*<url>\s*<loc>https://kelechiobijiaku\.com/documents/(?:[^<]*)</loc>.*?</url>", "", sitemap, flags=re.S)
-    urls = [BASE + "/documents/"] + [BASE + d["url"] for d in documents]
+    urls = [BASE + "/documents/", BASE + "/documents/mcips-professional-membership/"] + [BASE + d["url"] for d in documents]
     sitemap = sitemap.replace("</urlset>", "".join(f"  <url><loc>{esc(url)}</loc></url>\n" for url in urls) + "</urlset>")
     ET.fromstring(sitemap)
     sitemap_path.write_text(sitemap)

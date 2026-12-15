@@ -198,10 +198,26 @@ def subscription(data):
     return f'''<section class="p2-subscribe" aria-labelledby="subscribe-heading"><div><p class="p2-label">Keep the conversation going</p><h2 id="subscribe-heading">Public procurement. A wider perspective.</h2><p>Receive new Procure2save editions through LinkedIn, or follow the publication in your RSS reader.</p></div><div class="p2-subscribe-actions"><a class="p2-button" href="{esc(data['publication']['newsletterUrl'])}" target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn</a><a class="p2-text-link" href="/procure2save/feed.xml">Follow the RSS feed</a></div></section><div id="email-subscriptions" class="p2-wrap" data-procure2save-signup></div>'''
 
 
+def author_schema(data):
+    author = data['publication']['author']
+    person = {"@type": "Person", "@id": ORIGIN + '/#person', "name": author['name'],
+              "url": author['url'], "sameAs": author['linkedinUrl'], "description": author['bio']}
+    if author.get('honorificSuffix'):
+        person['honorificSuffix'] = author['honorificSuffix']
+    membership = author.get('membership')
+    if membership:
+        issuer = {"@type": "Organization", "name": membership['organisation'], "url": membership['organisationUrl']}
+        person['memberOf'] = issuer
+        person['hasCredential'] = {"@type": "EducationalOccupationalCredential", "name": membership['name'],
+                                   "credentialCategory": "Professional membership", "recognizedBy": issuer,
+                                   "url": membership['url']}
+    return person
+
+
 def shell(title, description, url, body, data, image=None, structured=None, article=None):
     pub = data['publication']
     cover = image or pub['author']['image']
-    schema = structured or {"@context":"https://schema.org", "@type":"CollectionPage", "name":title, "url":ORIGIN+url, "description":description, "isPartOf":{"@type":"CreativeWorkSeries", "name":pub['name'], "url":pub['url'], "sameAs":pub['newsletterUrl']}, "author":{"@type":"Person", "name":pub['author']['name'], "url":pub['author']['url']}}
+    schema = structured or {"@context":"https://schema.org", "@type":"CollectionPage", "name":title, "url":ORIGIN+url, "description":description, "isPartOf":{"@type":"CreativeWorkSeries", "name":pub['name'], "url":pub['url'], "sameAs":pub['newsletterUrl']}, "author":author_schema(data)}
     extra = ''
     if article:
         extra = f'<meta property="article:published_time" content="{article["date"]}"><meta property="article:modified_time" content="{article.get("modified", article["date"])}"><meta property="article:author" content="{esc(pub["author"]["linkedinUrl"])}"><meta property="og:image:width" content="{article["coverWidth"]}"><meta property="og:image:height" content="{article["coverHeight"]}"><meta property="og:image:alt" content="{esc(article["coverAlt"])}">'
@@ -209,13 +225,13 @@ def shell(title, description, url, body, data, image=None, structured=None, arti
 {SIGNATURE}
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="author" content="{esc(pub['author']['name'])}"><meta name="theme-color" content="#102538">
 <link rel="canonical" href="{ORIGIN+url}"><link rel="alternate" type="application/rss+xml" title="Procure2save" href="/procure2save/feed.xml">
-<meta property="og:site_name" content="Procure2save | Kelechi Obijiaku"><meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:locale" content="en_GB"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{ORIGIN+url}"><meta property="og:image" content="{esc(urljoin(ORIGIN, cover))}">{extra}
+<meta property="og:site_name" content="Procure2save | {esc(pub['author']['name'])}"><meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:locale" content="en_GB"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{ORIGIN+url}"><meta property="og:image" content="{esc(urljoin(ORIGIN, cover))}">{extra}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{esc(urljoin(ORIGIN, cover))}">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/procure2save.css">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
 </head><body class="p2-page"><a class="p2-skip" href="#main">Skip to content</a>
-<header class="top"><a class="logo" href="/">Kelechi Obijiaku</a><button class="menu" aria-label="Toggle navigation" aria-expanded="false">Menu ☰</button><nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/publications.html">Publications &amp; insights</a><a href="/procure2save/" aria-current="{'page' if url == '/procure2save/' else 'true'}">Procure2save</a><a href="/research.html">Research</a><a href="/speaking.html">Speaking &amp; events</a><a href="/#contact">Contact</a></nav></header>
-<main id="main">{body}</main><footer class="p2-footer"><span>© Kelechi Uzoma Obijiaku · Procure2save</span><div><a href="/publications.html">Publications &amp; insights</a><a href="/procure2save/feed.xml">RSS feed</a><a href="/">Professional portfolio</a></div></footer>
+<header class="top"><a class="logo" href="/">Kelechi Obijiaku, MCIPS</a><button class="menu" aria-label="Toggle navigation" aria-expanded="false">Menu ☰</button><nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/publications.html">Publications &amp; insights</a><a href="/procure2save/" aria-current="{'page' if url == '/procure2save/' else 'true'}">Procure2save</a><a href="/research.html">Research</a><a href="/speaking.html">Speaking &amp; events</a><a href="/#contact">Contact</a></nav></header>
+<main id="main">{body}</main><footer class="p2-footer"><span>© Kelechi Uzoma Obijiaku, MCIPS · Procure2save</span><div><a href="/publications.html">Publications &amp; insights</a><a href="/procure2save/feed.xml">RSS feed</a><a href="/">Professional portfolio</a></div></footer>
 <script src="/script.js" defer></script><script src="/procure2save-signup.js" defer></script><script src="/procure2save.js" defer></script></body></html>\n'''
 
 
@@ -237,7 +253,7 @@ def article_page(article, articles, data):
     if article.get('coverCredit'):
         cover += '<figcaption>' + article['coverCredit'] + '</figcaption>'
     body = template('article.html', TITLE=esc(article['title']), TOPICS=categories_html(article,data), DATE=date_html(article), AUTHOR=esc(pub['author']['name']), COVER=cover, BODY=article['body'], SOURCE=original, RELATED=''.join(card(a,data) for a in related_articles(article,articles)), SUBSCRIBE=subscription(data), AUTHOR_BOX=author_box(data))
-    schema = {"@context":"https://schema.org", "@type":"Article", "@id":ORIGIN+article['url']+'#article', "headline":article['title'], "description":article['description'], "url":ORIGIN+article['url'], "mainEntityOfPage":{"@type":"WebPage", "@id":ORIGIN+article['url']}, "datePublished":article['date'], "dateModified":article.get('modified',article['date']), "author":{"@type":"Person", "@id":ORIGIN+'/#person', "name":pub['author']['name'], "url":pub['author']['url'], "sameAs":pub['author']['linkedinUrl']}, "publisher":{"@type":"Organization", "name":pub['name'], "url":pub['url']}, "image":{"@type":"ImageObject", "url":urljoin(ORIGIN,article['coverImage']), "width":article['coverWidth'], "height":article['coverHeight']}, "articleSection":[c['name'] for c in data['categories'] if c['id'] in article['categories']], "inLanguage":"en", "wordCount":len(article['text'].split()), "articleBody":article['text'], "isPartOf":{"@type":"CreativeWorkSeries", "name":pub['name'], "url":pub['url'], "sameAs":pub['newsletterUrl']}}
+    schema = {"@context":"https://schema.org", "@type":"Article", "@id":ORIGIN+article['url']+'#article', "headline":article['title'], "description":article['description'], "url":ORIGIN+article['url'], "mainEntityOfPage":{"@type":"WebPage", "@id":ORIGIN+article['url']}, "datePublished":article['date'], "dateModified":article.get('modified',article['date']), "author":author_schema(data), "publisher":{"@type":"Organization", "name":pub['name'], "url":pub['url']}, "image":{"@type":"ImageObject", "url":urljoin(ORIGIN,article['coverImage']), "width":article['coverWidth'], "height":article['coverHeight']}, "articleSection":[c['name'] for c in data['categories'] if c['id'] in article['categories']], "inLanguage":"en", "wordCount":len(article['text'].split()), "articleBody":article['text'], "isPartOf":{"@type":"CreativeWorkSeries", "name":pub['name'], "url":pub['url'], "sameAs":pub['newsletterUrl']}}
     if article.get('linkedinUrl'):
         schema['isBasedOn' if article.get('source', {}).get('platform') == 'LinkedIn' else 'sameAs'] = article['linkedinUrl']
     return shell(article['title']+' | Procure2save',article['description'],article['url'],body,data,article['coverImage'],schema,article)

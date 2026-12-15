@@ -2,16 +2,24 @@
   "publication": {
     "name": "Procure2save",
     "tagline": "The decisions behind public value.",
-    "description": "Independent perspectives on public procurement, procurement law, contract management, governance and institutional reform, by Kelechi Uzoma Obijiaku.",
+    "description": "Independent perspectives on public procurement, procurement law, contract management, governance and institutional reform, by Kelechi Uzoma Obijiaku, MCIPS.",
     "url": "https://kelechiobijiaku.com/procure2save/",
     "newsletterUrl": "https://www.linkedin.com/newsletters/procure2save-7061017714391228416/",
-    "updated": "2026-12-10",
+    "updated": "2026-12-15",
     "author": {
-      "name": "Kelechi Uzoma Obijiaku",
+      "name": "Kelechi Uzoma Obijiaku, MCIPS",
       "url": "https://kelechiobijiaku.com/",
       "linkedinUrl": "https://www.linkedin.com/in/kelechi-obijiaku/",
       "image": "/assets/kelechi-headshot.jpg",
-      "bio": "Lawyer and procurement specialist writing on public contracting, governance, institutional reform and the practical choices that shape public value."
+      "bio": "Commercial lawyer and procurement and supply chain specialist, and a full professional member (MCIPS) of CIPS, United Kingdom, confirmed on 15 December 2026 following successful completion of the Advanced Practitioner Corporate Award. He writes on public contracting, commercial advisory, contract management, governance, institutional reform and the practical choices that shape public value.",
+      "honorificSuffix": "MCIPS",
+      "membership": {
+        "name": "Full Professional Membership (MCIPS)",
+        "organisation": "Chartered Institute of Procurement & Supply (CIPS)",
+        "organisationUrl": "https://www.cips.org/",
+        "confirmedDate": "2026-12-15",
+        "url": "https://kelechiobijiaku.com/documents/mcips-professional-membership/"
+      }
     }
   },
   "categories": [

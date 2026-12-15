@@ -18,7 +18,9 @@ LAGOS = ZoneInfo("Africa/Lagos")
 PERSON = {
     "@type": "Person", "@id": BASE + "/#person",
     "name": "Kelechi Uzoma Obijiaku", "alternateName": "Kelechi Obijiaku",
-    "jobTitle": "Lawyer and Procurement Specialist", "url": BASE + "/",
+    "honorificSuffix": "MCIPS",
+    "memberOf": {"@type": "Organization", "name": "Chartered Institute of Procurement & Supply (CIPS)", "url": "https://www.cips.org/"},
+    "jobTitle": "Commercial Lawyer and Procurement & Supply Chain Specialist", "url": BASE + "/",
     "image": BASE + "/assets/kelechi-headshot.jpg",
     "sameAs": ["https://www.linkedin.com/in/kelechi-obijiaku/"],
     "knowsAbout": ["Public procurement", "Procurement law", "Contract management",
@@ -105,12 +107,12 @@ LIGHTBOX = '''<dialog class="flyer-dialog" id="flyer-dialog" aria-labelledby="fl
   <img class="flyer-dialog-image" id="flyer-enlarged" alt="">
   <div class="flyer-dialog-footer"><a id="flyer-original" href="#" target="_blank" rel="noopener noreferrer">Open full-size original</a><div class="flyer-dialog-controls"><button type="button" data-previous-flyer>Previous</button><button type="button" data-next-flyer>Next</button></div></div>
 </dialog>'''
-FOOTER = '''<footer><span>© <span id="year"></span> Kelechi Uzoma Obijiaku</span><a href="/">Return to homepage</a></footer>'''
+FOOTER = '''<footer><span>© <span id="year"></span> Kelechi Uzoma Obijiaku, MCIPS</span><a href="/">Return to homepage</a></footer>'''
 PORTFOLIO = '''<section class="portfolio-links"><h2>Explore the professional portfolio</h2><div class="contact-links"><a href="/experience.html">Professional experience</a><a href="/policy.html">Policy and institutional reform</a><a href="/publications.html">Publications and insights</a><a href="/research.html">Research</a><a href="/speaking.html">Speaking &amp; Events</a><a href="/gallery.html">Photo journal</a></div></section>'''
 
 
 def header():
-    return '''<a class="skip-link" href="#main-content">Skip to content</a><header class="top"><a class="logo" href="/">Kelechi Obijiaku</a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/experience.html">Professional experience</a><a href="/policy.html">Policy and institutional reform</a><a href="/publications.html">Publications and insights</a><a href="/research.html">Research</a><a href="/speaking.html" aria-current="page">Speaking &amp; Events</a><a href="/gallery.html">Photo journal</a></nav></header>'''
+    return '''<a class="skip-link" href="#main-content">Skip to content</a><header class="top"><a class="logo" href="/">Kelechi Obijiaku, MCIPS</a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/experience.html">Professional experience</a><a href="/policy.html">Policy and institutional reform</a><a href="/publications.html">Publications and insights</a><a href="/research.html">Research</a><a href="/speaking.html" aria-current="page">Speaking &amp; Events</a><a href="/gallery.html">Photo journal</a></nav></header>'''
 
 
 def head(title, description, url, image, graph):
@@ -118,7 +120,7 @@ def head(title, description, url, image, graph):
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#102538"><link rel="canonical" href="{esc(url)}">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/events.css">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Kelechi Uzoma Obijiaku">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Kelechi Uzoma Obijiaku, MCIPS">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(url)}"><meta property="og:locale" content="en_NG">
 <meta property="og:image" content="{BASE + esc(image['original'])}"><meta property="og:image:type" content="image/jpeg">
@@ -250,7 +252,7 @@ def build(now):
     profile_image = {"original": "/assets/kelechi-headshot.jpg", "width": 1200, "height": 1200, "alt": "Kelechi Uzoma Obijiaku, lawyer and procurement specialist"}
     graph = [PERSON, {"@type": "CollectionPage", "@id": BASE + "/speaking.html#page", "url": BASE + "/speaking.html", "name": "Speaking & Events", "about": {"@id": PERSON["@id"]}, "hasPart": [{"@id": BASE + event_url(e) + "#event"} for e in events]}] + [schema(e, now) for e in events]
     speaking = substitute((ROOT / "templates/speaking.html").read_text(), {
-        "HEAD": head("Speaking & Events | Kelechi Uzoma Obijiaku", "Explore Kelechi Obijiaku’s speaking engagements and procurement training. Invite a lawyer and procurement specialist for conferences, panels and workshops.", BASE + "/speaking.html", profile_image, graph),
+        "HEAD": head("Speaking & Events | Kelechi Uzoma Obijiaku, MCIPS", "Explore speaking engagements and procurement training with Kelechi Uzoma Obijiaku, MCIPS, commercial lawyer and procurement specialist.", BASE + "/speaking.html", profile_image, graph),
         "HEADER": header(), "FOOTER": FOOTER, "LIGHTBOX": LIGHTBOX, "PORTFOLIO": PORTFOLIO,
         "UPCOMING": ''.join(upcoming_card(e) for e in upcoming) or EMPTY,
         "PAST": ''.join(past_card(e) for e in past)

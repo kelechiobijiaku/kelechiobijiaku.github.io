@@ -36,3 +36,5 @@
  .project-list summary strong {grid-column:1}
  .project-toggle {grid-column:2;grid-row:1/3}
 }
+
+.hero .hero-name{font:600 clamp(1.15rem,2vw,1.55rem)/1.4 'DM Sans',Arial,sans-serif;color:#fff;margin:1.25rem 0 0}

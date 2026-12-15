@@ -31,7 +31,7 @@ Only the email and LinkedIn profile are published. Telephone numbers are intenti
 ## Prepublication checks
 - Confirm award year for the Business of Law recognition (CVs differ between 2023 and 2024).
 - Leadership is attributed to law, regulations and gender-responsive procurement policy; technical-team membership to the manual, emergency procurement, asset-disposal, sustainability and Vision 2036 work. Verify project confidentiality and exact publication URLs.
-- PhD, Master in International Management and CIPS are explicitly shown as IN PROGRESS; do not present MCIPS as awarded.
+- PhD and Master in International Management remain in progress. The CIPS Advanced Practitioner Corporate Award was completed on 11 December 2026; full professional membership (MCIPS) was confirmed on 15 December 2026. Use MCIPS only; Chartered Status has not been confirmed. The membership certificate and official digital badge are to follow.
 - Replace the relative image URL in structured data with the full public URL once deployed.
 - Add a sitemap.xml with your real domain after publishing.
 - Check professional biography and permission to publish any third-party conference photographs.
