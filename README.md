@@ -31,7 +31,7 @@ Only the email and LinkedIn profile are published. Telephone numbers are intenti
 ## Prepublication checks
 - Confirm award year for the Business of Law recognition (CVs differ between 2023 and 2024).
 - Leadership is attributed to law, regulations and gender-responsive procurement policy; technical-team membership to the manual, emergency procurement, asset-disposal, sustainability and Vision 2036 work. Verify project confidentiality and exact publication URLs.
-- PhD and Master in International Management remain in progress. The CIPS Advanced Practitioner Corporate Award was completed on 11 December 2026; full professional membership (MCIPS) was confirmed on 15 December 2026. Use MCIPS only; Chartered Status has not been confirmed. The MCIPS certificate is available in the document reader; the official digital badge is to follow.
+- PhD and Master in International Management remain in progress. The CIPS Advanced Practitioner Corporate Award was completed on 11 December 2026; full professional membership (MCIPS) was confirmed on 15 December 2026. Chartered Status was confirmed in December 2026, with the certificate supplied on 16 December 2026. Use MCIPS Chartered and Chartered Procurement & Supply Professional. Both the MCIPS and Chartered certificates are available in the document reader; the Chartered certificate is at /documents/mcips-chartered-membership/.
 - Replace the relative image URL in structured data with the full public URL once deployed.
 - Add a sitemap.xml with your real domain after publishing.
 - Check professional biography and permission to publish any third-party conference photographs.
@@ -74,3 +74,4 @@ Add a plain-text `summary` to the event entry and/or add items to its `resources
 ```
 
 Use real uploaded files or published URLs. Do not publish placeholder resource links. The original four Consulting Business Conference flyers are preserved without edits; WebP display copies reduce loading time.
+

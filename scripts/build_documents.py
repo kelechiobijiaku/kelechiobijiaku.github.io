@@ -12,7 +12,7 @@ BASE = "https://kelechiobijiaku.com"
 CATEGORIES = {"credentials": "Credentials", "research": "Research", "selected-work": "Selected work"}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 IMAGE = re.compile(r"page-\d{4}\.(webp|jpg|png)\Z")
-HEADER = '''<header class="top"><a class="logo" href="/">Kelechi Obijiaku, MCIPS</a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/research.html">Research</a><a href="/documents/" aria-current="page">Documents &amp; Research</a><a href="/procure2save/">Procure2save</a><a href="/speaking.html">Speaking &amp; Events</a><a href="/#contact">Contact</a></nav></header>'''
+HEADER = '''<header class="top"><a class="logo" href="/">Kelechi Obijiaku, MCIPS Chartered</a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">Menu ☰</button><nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/research.html">Research</a><a href="/documents/" aria-current="page">Documents &amp; Research</a><a href="/procure2save/">Procure2save</a><a href="/speaking.html">Speaking &amp; Events</a><a href="/#contact">Contact</a></nav></header>'''
 
 
 def esc(value):
@@ -128,3 +128,4 @@ def build(root=ROOT):
 
 if __name__ == "__main__":
     build()
+

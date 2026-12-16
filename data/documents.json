@@ -1,6 +1,30 @@
 {
   "documents": [
     {
+      "id": "mcips-chartered-membership",
+      "title": "MCIPS Chartered Membership Certificate",
+      "category": "credentials",
+      "description": "Certificate confirming Kelechi Obijiaku MCIPS as a Chartered Procurement & Supply Professional. The certificate states an expiry date of 15 April 2027. The membership reference and verification QR code are concealed in this public reading copy.",
+      "institution": "Chartered Institute of Procurement & Supply (CIPS), United Kingdom",
+      "year": "2026",
+      "author": "Kelechi Uzoma Obijiaku",
+      "url": "/documents/mcips-chartered-membership/",
+      "pages": [
+        {
+          "src": "/assets/documents/mcips-chartered-membership/page-0001.webp",
+          "width": 1489,
+          "height": 2158,
+          "text": "Chartered Institute of Procurement & Supply (CIPS)\n\nThis is to certify that Kelechi Obijiaku MCIPS is a Chartered Procurement & Supply Professional.\n\nGiven under our hand and seal.\nBen Farrell, CIPS CEO.\n\nDate of expiry: 15 April 2027.\n\n[Membership reference and verification QR code concealed in the public reading copy.]"
+        }
+      ],
+      "publishedDate": "2026-12-16",
+      "thumbnail": {
+        "src": "/assets/documents/mcips-chartered-membership/cover.webp",
+        "width": 480,
+        "height": 696
+      }
+    },
+    {
       "id": "mcips-professional-membership",
       "title": "MCIPS Professional Membership Certificate",
       "category": "credentials",
