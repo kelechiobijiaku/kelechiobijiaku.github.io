@@ -5,7 +5,7 @@
     "description": "Independent perspectives on public procurement, procurement law, contract management, governance and institutional reform, by Kelechi Uzoma Obijiaku, MCIPS Chartered.",
     "url": "https://kelechiobijiaku.com/procure2save/",
     "newsletterUrl": "https://www.linkedin.com/newsletters/procure2save-7061017714391228416/",
-    "updated": "2026-12-16",
+    "updated": "2026-12-18",
     "author": {
       "name": "Kelechi Uzoma Obijiaku, MCIPS Chartered",
       "url": "https://kelechiobijiaku.com/",
@@ -53,6 +53,37 @@
     }
   ],
   "articles": [
+    {
+      "id": "before-government-borrows-again",
+      "url": "/procure2save/before-government-borrows-again/",
+      "title": "Before Government Borrows Again, What Does It Already Own?",
+      "date": "2026-12-18",
+      "websitePublished": "2026-12-18",
+      "status": "published",
+      "approved": true,
+      "contentFile": "content/procure2save/before-government-borrows-again.html",
+      "coverImage": "/assets/procure2save/before-government-borrows-again.jpg",
+      "coverAlt": "AI-generated illustration of an abandoned office building beside a thriving Lagos commercial district.",
+      "coverWidth": 1200,
+      "coverHeight": 675,
+      "coverCredit": "AI-generated editorial illustration; not a photograph of a specific public property.",
+      "categories": [
+        "public-procurement",
+        "procurement-law",
+        "contract-management",
+        "governance",
+        "institutional-reform",
+        "international-developments"
+      ],
+      "featured": true,
+      "introduction": "Nigeria spends considerable time discussing how to generate more revenue, attract investment and finance new infrastructure. But what about the wealth we already own and are allowing to deteriorate?\n\nInspired by recent developments in South Africa and Nigeria, this edition of Procure2Save explores how dormant public assets could become instruments of economic development, and why strategic asset management deserves a much bigger place in our national conversation.",
+      "source": {
+        "platform": "Approved author manuscript",
+        "approvedOn": "2026-12-18",
+        "coverSha256": "4f3ed148203eb136b8bc1bc4f4c97da084fa394b946675b2a4c51491cfe0df70"
+      },
+      "linkedinUrl": "https://www.linkedin.com/pulse/before-government-borrows-again-what-does-already-own-kelechi-uzoma-grfee/"
+    },
     {
       "id": "beyond-buy-nigerian",
       "url": "/procure2save/beyond-buy-nigerian/",
