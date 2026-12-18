@@ -123,6 +123,10 @@ def load_data(path=None, include_approved_drafts=False):
         if not parser.text or not parser.paragraphs:
             raise ValueError(f"Article body is empty: {slug}")
         cover = local_file(article["coverImage"], "/assets/")
+        if article.get("socialImage"):
+            local_file(article["socialImage"], "/assets/")
+            if min(article.get("socialWidth", 0), article.get("socialHeight", 0)) <= 0:
+                raise ValueError(f"Missing social preview image dimensions: {slug}")
         if not article.get("coverAlt") or min(article.get("coverWidth", 0), article.get("coverHeight", 0)) <= 0:
             raise ValueError(f"Missing cover description or dimensions: {slug}")
         for key, actual in [("textSha256", hashlib.sha256(parser.text.encode()).hexdigest()), ("coverSha256", hashlib.sha256(cover.read_bytes()).hexdigest())]:
@@ -216,11 +220,14 @@ def author_schema(data):
 
 def shell(title, description, url, body, data, image=None, structured=None, article=None):
     pub = data['publication']
-    cover = image or pub['author']['image']
+    cover = (article or {}).get('socialImage') or image or pub['author']['image']
     schema = structured or {"@context":"https://schema.org", "@type":"CollectionPage", "name":title, "url":ORIGIN+url, "description":description, "isPartOf":{"@type":"CreativeWorkSeries", "name":pub['name'], "url":pub['url'], "sameAs":pub['newsletterUrl']}, "author":author_schema(data)}
     extra = ''
     if article:
-        extra = f'<meta property="article:published_time" content="{article["date"]}"><meta property="article:modified_time" content="{article.get("modified", article["date"])}"><meta property="article:author" content="{esc(pub["author"]["linkedinUrl"])}"><meta property="og:image:width" content="{article["coverWidth"]}"><meta property="og:image:height" content="{article["coverHeight"]}"><meta property="og:image:alt" content="{esc(article["coverAlt"])}">'
+        width = article.get("socialWidth", article["coverWidth"])
+        height = article.get("socialHeight", article["coverHeight"])
+        mime = "image/png" if cover.lower().endswith(".png") else "image/jpeg"
+        extra = f'<meta property="article:published_time" content="{article["date"]}"><meta property="article:modified_time" content="{article.get("modified", article["date"])}"><meta property="article:author" content="{esc(pub["author"]["linkedinUrl"])}"><meta property="og:image:secure_url" content="{esc(urljoin(ORIGIN, cover))}"><meta property="og:image:type" content="{mime}"><meta property="og:image:width" content="{width}"><meta property="og:image:height" content="{height}"><meta property="og:image:alt" content="{esc(article["coverAlt"])}">'
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {SIGNATURE}
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="author" content="{esc(pub['author']['name'])}"><meta name="theme-color" content="#102538">
