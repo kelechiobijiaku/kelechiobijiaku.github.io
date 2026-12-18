@@ -76,7 +76,13 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(p.h1, a['title'])
             self.assertEqual(p.canonical, publication.ORIGIN + a['url'])
             self.assertEqual(p.meta['og:type'], 'article')
-            self.assertEqual(p.meta['og:image'], publication.ORIGIN + a['coverImage'])
+            preview = a.get('socialImage', a['coverImage'])
+            self.assertEqual(p.meta['og:image'], publication.ORIGIN + preview)
+            self.assertEqual(p.meta['og:image:secure_url'], publication.ORIGIN + preview)
+            self.assertEqual(p.meta['og:image:width'], str(a.get('socialWidth', a['coverWidth'])))
+            self.assertEqual(p.meta['og:image:height'], str(a.get('socialHeight', a['coverHeight'])))
+            if a.get('socialImage'):
+                self.assertLess(publication.local_file(preview).stat().st_size, 600_000)
             self.assertEqual(p.meta['article:published_time'], a['date'])
             schema = p.scripts[0]
             self.assertEqual(schema['headline'], a['title'])
