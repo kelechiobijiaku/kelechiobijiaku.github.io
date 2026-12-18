@@ -81,6 +81,7 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(p.meta['og:image:secure_url'], publication.ORIGIN + preview)
             self.assertEqual(p.meta['og:image:width'], str(a.get('socialWidth', a['coverWidth'])))
             self.assertEqual(p.meta['og:image:height'], str(a.get('socialHeight', a['coverHeight'])))
+            self.assertEqual(p.meta['og:image:alt'], a.get('socialAlt', a['coverAlt']))
             if a.get('socialImage'):
                 self.assertLess(publication.local_file(preview).stat().st_size, 600_000)
             self.assertEqual(p.meta['article:published_time'], a['date'])
@@ -160,6 +161,13 @@ class PublicationTests(unittest.TestCase):
             root = Path(temp)
             for path in ['templates/procure2save', 'content/procure2save', 'assets/procure2save']:
                 shutil.copytree(ROOT / path, root / path)
+            # Social previews can reuse the portfolio author's photograph outside the article asset folder.
+            for article in self.articles:
+                if article.get('socialImage'):
+                    path = article['socialImage'].lstrip('/')
+                    if not (root / path).is_file():
+                        (root / path).parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(ROOT / path, root / path)
             (root / 'data').mkdir()
             for name in ['index.html', 'publications.html', 'sitemap.xml']:
                 shutil.copyfile(ROOT / name, root / name)
