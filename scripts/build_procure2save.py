@@ -227,7 +227,7 @@ def shell(title, description, url, body, data, image=None, structured=None, arti
         width = article.get("socialWidth", article["coverWidth"])
         height = article.get("socialHeight", article["coverHeight"])
         mime = "image/png" if cover.lower().endswith(".png") else "image/jpeg"
-        extra = f'<meta property="article:published_time" content="{article["date"]}"><meta property="article:modified_time" content="{article.get("modified", article["date"])}"><meta property="article:author" content="{esc(pub["author"]["linkedinUrl"])}"><meta property="og:image:secure_url" content="{esc(urljoin(ORIGIN, cover))}"><meta property="og:image:type" content="{mime}"><meta property="og:image:width" content="{width}"><meta property="og:image:height" content="{height}"><meta property="og:image:alt" content="{esc(article["coverAlt"])}">'
+        extra = f'<meta property="article:published_time" content="{article["date"]}"><meta property="article:modified_time" content="{article.get("modified", article["date"])}"><meta property="article:author" content="{esc(pub["author"]["linkedinUrl"])}"><meta property="og:image:secure_url" content="{esc(urljoin(ORIGIN, cover))}"><meta property="og:image:type" content="{mime}"><meta property="og:image:width" content="{width}"><meta property="og:image:height" content="{height}"><meta property="og:image:alt" content="{esc(article.get("socialAlt", article["coverAlt"]))}">'
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {SIGNATURE}
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="author" content="{esc(pub['author']['name'])}"><meta name="theme-color" content="#102538">
