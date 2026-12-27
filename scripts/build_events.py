@@ -71,6 +71,18 @@ def image_link(image, thumbnail=False):
 
 
 def upcoming_card(event):
+    if event.get("textOnly"):
+        return f'''<article class="event-card event-card--text" data-event-card="{esc(event['id'])}">
+      <div class="event-card-copy">
+        <div class="event-date"><time datetime="{esc(event['date'])}">{esc(event['displayDate'])}</time></div>
+        <h3><a href="{event_url(event)}">{esc(event['title'])}</a></h3>
+        <p class="event-card-topic">{esc(event['topic'])}</p>
+        <p class="event-card-meta">{esc(event['role'])} · {esc(event['participation'])}</p>
+        <p class="event-card-description">{esc(event['focus'])}</p>
+        <p class="event-card-meta">{esc(event['venue'])}<br>Hosted by {esc(event['host'])}</p>
+        <div class="event-actions"><a class="event-text-link" href="{event_url(event)}">Event details</a><a class="event-text-link" href="{esc(event['officialUrl'])}" target="_blank" rel="noopener noreferrer">Organiser’s website</a></div>
+      </div>
+    </article>'''
     return f'''<article class="event-card" data-event-card="{esc(event['id'])}">
       <figure class="event-card-visual">{image_link(event['image'], True)}</figure>
       <div class="event-card-copy">
@@ -87,6 +99,8 @@ def upcoming_card(event):
 
 
 def past_card(event):
+    if event.get("textOnly"):
+        return f'''<article class="past-event"><div class="event-date"><time datetime="{esc(event['date'])}">{esc(event['displayDate'])}</time></div><h3><a href="{event_url(event)}">{esc(event['title'])}</a></h3><p>{esc(event['role'])} · {esc(event['topic'])}</p><p>{esc(event['venue'])}</p><a class="event-text-link" href="{event_url(event)}">View event details</a></article>'''
     photo_class = " past-event--photo" if event.get("archived") else ""
     date_label = f'<time datetime="{esc(event["date"])}">{esc(event["displayDate"])}</time>' if event.get("date") else esc(event["displayDate"])
     representation = f'<p class="past-representation">{esc(event["representation"])}</p>' if event.get("representation") else ""
@@ -132,6 +146,12 @@ def head(title, description, url, image, graph):
 
 
 def schema(event, now):
+    if event.get("textOnly"):
+        result = {"@type":"Event", "@id":BASE+event_url(event)+"#event", "name":event["title"], "url":BASE+event_url(event), "description":event["description"], "startDate":event["date"], "endDate":event["endDate"], "organizer":{"@type":"Organization","name":event["host"],"url":event["officialUrl"]}, "location":{"@type":"VirtualLocation","url":event["officialUrl"]} if event["participation"]=="Online presentation" else {"@type":"Place","name":event["venue"]}}
+        if event["role"]=="Accepted paper presenter":
+            result["performer"]={"@id":PERSON["@id"]}
+            result["eventAttendanceMode"]="https://schema.org/OnlineEventAttendanceMode"
+        return result
     result = {
         "@type": "Event", "@id": BASE + event_url(event) + "#event",
         "name": event["title"], "url": BASE + event_url(event),
@@ -231,7 +251,7 @@ def build(now):
     past = sorted([e for e in events if phase(e, now) == "past"], key=lambda e: e.get("date", str(e.get("year", ""))), reverse=True)
     root_index = ROOT / "index.html"
     homepage = root_index.read_text()
-    home_section = '''<section class="section events-section" id="upcoming-events" aria-labelledby="home-events-heading"><div class="events-heading"><div><div class="eyebrow">SPEAKING &amp; PROFESSIONAL DIALOGUE</div><h2 id="home-events-heading">Upcoming Events</h2></div><a class="event-text-link" href="/speaking.html">All speaking &amp; events</a></div><div data-event-list="featured">''' + (upcoming_card(upcoming[0]) if upcoming else EMPTY) + '''</div></section>'''
+    home_section = '''<section class="section events-section" id="upcoming-events" aria-labelledby="home-events-heading"><div class="events-heading"><div><div class="eyebrow">SPEAKING &amp; PROFESSIONAL DIALOGUE</div><h2 id="home-events-heading">Upcoming Events</h2></div><a class="event-text-link" href="/speaking.html">All speaking &amp; events</a></div><div data-event-list="featured">''' + (''.join(upcoming_card(e) for e in upcoming[:2]) if upcoming else EMPTY) + '''</div></section>'''
     pattern = r"<!-- EVENTS:START -->.*?<!-- EVENTS:END -->"
     if not re.search(pattern, homepage, re.S):
         homepage = homepage.replace('<section class="section tinted" id="portfolio">', '<!-- EVENTS:START --><!-- EVENTS:END -->\n<section class="section tinted" id="portfolio">', 1)
@@ -241,7 +261,7 @@ def build(now):
     if '/events.js' not in homepage:
         homepage = homepage.replace('</body>', LIGHTBOX + '\n<script src="/data/events-data.js" defer></script><script src="/events.js" defer></script></body>')
     schema_pattern = r"<!-- EVENT-SCHEMA:START -->.*?<!-- EVENT-SCHEMA:END -->"
-    home_schema = '<script type="application/ld+json">' + structured({'@context': 'https://schema.org', '@graph': [schema(upcoming[0], now)]}) + '</script>' if upcoming else ''
+    home_schema = '<script type="application/ld+json">' + structured({'@context': 'https://schema.org', '@graph': [schema(e, now) for e in upcoming[:2]]}) + '</script>' if upcoming else ''
     schema_fragment = '<!-- EVENT-SCHEMA:START -->' + home_schema + '<!-- EVENT-SCHEMA:END -->'
     if re.search(schema_pattern, homepage, re.S):
         homepage = re.sub(schema_pattern, lambda _: schema_fragment, homepage, flags=re.S)
@@ -261,6 +281,13 @@ def build(now):
     (ROOT / "events").mkdir(exist_ok=True)
     event_template = (ROOT / "templates/event.html").read_text()
     for event in events:
+        if event.get("textOnly"):
+            title = esc(event["title"])
+            canonical = BASE + event_url(event)
+            desc = esc(event["description"])
+            page = f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | Kelechi Obijiaku</title><meta name="description" content="{desc}"><link rel="canonical" href="{canonical}"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/events.css"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><script type="application/ld+json">{structured({"@context":"https://schema.org","@graph":[PERSON,schema(event,now)]})}</script></head><body data-event-id="{esc(event['id'])}">{header()}<main id="main-content"><section class="section event-heading dark"><a class="event-text-link light" href="/speaking.html">Speaking &amp; Events</a><div class="eyebrow">{esc(event['role'])}</div><h1>{title}</h1><p>{esc(event['displayDate'])} · {esc(event['participation'])}</p><span class="event-badge" data-event-status>Upcoming engagement</span></section><section class="section"><h2>{esc(event['topic'])}</h2><p>{desc}</p><p>{esc(event['focus'])}</p><p><strong>Venue:</strong> {esc(event['venue'])}<br><strong>Organiser:</strong> {esc(event['host'])}</p><p><a class="event-text-link" href="{esc(event['officialUrl'])}" target="_blank" rel="noopener noreferrer">Organiser’s website</a></p></section></main>{FOOTER}<script src="/script.js" defer></script><script src="/data/events-data.js" defer></script><script src="/events.js" defer></script></body></html>'''
+            (ROOT / event_url(event).lstrip('/')).write_text(page)
+            continue
         if event.get("archived"):
             (ROOT / event_url(event).lstrip('/')).write_text(archive_page(event, now))
             continue
@@ -304,4 +331,5 @@ if __name__ == "__main__":
     if now.tzinfo is None:
         parser.error("--now requires a timezone offset")
     build(now)
+
 

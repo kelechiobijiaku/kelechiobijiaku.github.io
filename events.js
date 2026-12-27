@@ -38,7 +38,7 @@
       const past = events.filter(e => phase(e, now) === "past").sort((a, b) => (b.date || String(b.year)).localeCompare(a.date || String(a.year)));
       document.querySelectorAll("[data-event-list]").forEach(list => {
         const kind = list.dataset.eventList;
-        if (kind === "featured") list.innerHTML = upcoming[0]?.upcomingHtml || data.emptyHtml;
+        if (kind === "featured") list.innerHTML = upcoming.slice(0, 2).map(e => e.upcomingHtml).join("") || data.emptyHtml;
         if (kind === "upcoming") list.innerHTML = upcoming.map(e => e.upcomingHtml).join("") || data.emptyHtml;
         if (kind === "past") list.innerHTML = past.map(e => e.pastHtml).join("");
       });
@@ -148,3 +148,4 @@
     if (opener?.isConnected) opener.focus();
   });
 })(typeof window !== "undefined" ? window : globalThis);
+
